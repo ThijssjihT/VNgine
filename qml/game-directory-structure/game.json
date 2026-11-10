@@ -1,0 +1,19 @@
+{
+    "title": "My game",
+    "version": "0.1.0",
+    "default_language": "en",
+    "entry_scene": "scene_0001",
+    "save_display_variable": "chapter_title",
+    "variables": {
+        "chapter_title": {
+            "type": "string",
+            "default": "Prologue"
+        }
+    },
+    "tagline": "One line about the game, shown under the banner.",
+    "credits": {
+        "game_licence": [
+            "Written by you"
+        ]
+    }
+}
