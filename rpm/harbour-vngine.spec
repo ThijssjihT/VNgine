@@ -2,7 +2,7 @@ Name:       harbour-vngine
 
 Summary:    VNgine, a Visual Novel engine for SFOS
 Version:    0.5
-Release:    1.prealpha
+Release:    0.prealpha
 License:    GPLv3
 URL:        https://github.com/ThijssjihT/VNgine
 Source0:    %{name}-%{version}.tar.bz2
