@@ -14,7 +14,7 @@
 
         { "cmd": "bg",    "image": "bg/noticeboard_closeup.png", "transition": "fade" },
 
-        { "cmd": "say", "speaker": "Paper on the notice board", "text": "Once upon a time, a hobby programmer finaly started working on his goal of making an awesome game engine." },
+        { "cmd": "say", "speaker": "Paper on the notice board", "text": "Once upon a time, a hobby programmer finally started working on his goal of making an awesome game engine." },
         { "cmd": "say", "speaker": "Paper on the notice board", "text": "A few weeks of hard work later, the results speak for themselves." },
         { "cmd": "say", "speaker": "Paper on the notice board", "text": "This is said game engine, made for Sailfish OS. VNgine, a simple game engine for making visual novels." },
         { "cmd": "say", "speaker": "Player", "text": "..."},
@@ -44,14 +44,14 @@
         {
             "cmd": "jump_if",
             "condition": { "setting": "starting_wealth", "op": ">=", "value": 20},
-            "label": "avarage_wealth"
+            "label": "average_wealth"
         },
 
         { "cmd": "say", "speaker": "Liisa", "text": "Poor guy, you don't seem to have much money. Just %starting_wealth% coins?" },
 
         { "cmd": "jump", "label": "wealth_settings_convergence" },
 
-        { "cmd": "label", "label": "avarage_wealth" },
+        { "cmd": "label", "label": "average_wealth" },
 
         {
             "cmd": "jump_if",
@@ -59,7 +59,7 @@
             "label": "big_wealth"
         },
 
-        { "cmd": "say", "speaker": "Liisa", "text": "%starting_wealth% coins, huh? I guess that's avarage." },
+        { "cmd": "say", "speaker": "Liisa", "text": "%starting_wealth% coins, huh? I guess that's average." },
 
         { "cmd": "jump", "label": "wealth_settings_convergence" },
 
@@ -78,15 +78,15 @@
             "label": "arachnophobia"
         },
 
-        { "cmd": "say", "speaker": "Liisa", "text": "Not scared of spiders? I whish I was that brave." },
+        { "cmd": "say", "speaker": "Liisa", "text": "Not scared of spiders? I wish I was that brave." },
 
-        { "cmd": "jump", "label": "arachnophobia_covergence" },
+        { "cmd": "jump", "label": "arachnophobia_convergence" },
 
         { "cmd": "label", "label": "arachnophobia" },
 
         { "cmd": "say", "speaker": "Liisa", "text": "Scared of spiders. Yeah, who wouldn't?" },
 
-        { "cmd": "label", "label": "arachnophobia_covergence" },
+        { "cmd": "label", "label": "arachnophobia_convergence" },
 
         { "cmd": "say", "speaker": null, "text": "Liisa looks to be reading on." },
 
@@ -129,7 +129,7 @@
 
         { "cmd": "set", "var": "panic", "op": "add", "value": 6 },
 
-{ "label": "start_panicing", "cmd": "label" },
+{ "label": "start_panicking", "cmd": "label" },
 
         {
             "cmd": "choice",
@@ -156,18 +156,18 @@
         { "cmd": "say", "speaker": "Player", "text": "AAAARGH!." },
         { "cmd": "say", "speaker": "Liisa", "text": "Calm down, %player_title%" },
 
-        { "cmd": "jump", "label": "start_panicing" },
+        { "cmd": "jump", "label": "start_panicking" },
         { "cmd": "label", "label": "label_panic" },
 
         { "cmd": "say", "speaker": "Player", "text": "AAAARGH!." },
-        { "cmd": "say", "speaker": "Liisa", "text": "Don't worry, it is not real. It is just to snow the conditional choice system." },
+        { "cmd": "say", "speaker": "Liisa", "text": "Don't worry, it is not real. It is just to show the conditional choice system." },
         { "cmd": "say", "speaker": "Liisa", "text": "As your panic will start to reduce, another option will reveal itself. Have patience." },
 
-        { "cmd": "jump", "label": "start_panicing" },
+        { "cmd": "jump", "label": "start_panicking" },
 
         { "cmd": "label", "label": "dont_panic" },
 
-        { "cmd": "say", "speaker": "Liisa", "text": "Good, you seem to have calmed down a litte." },
+        { "cmd": "say", "speaker": "Liisa", "text": "Good, you seem to have calmed down a little." },
 
         { "cmd": "jump", "scene": "scene_0002" }
     ]
