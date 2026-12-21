@@ -9,7 +9,7 @@
     },
 
     "audio_channels": {
-        "music": { "label": "Muziek", "default": 60 },
+        "music": { "label": "Music", "default": 60 },
         "looping_fx": { "hidden": true }
     },
 
