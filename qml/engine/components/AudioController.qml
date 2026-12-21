@@ -118,11 +118,11 @@ Item {
             return
         }
 
-        slot.busy       = true
         slot.loopId     = id
         slot.file       = file
         slot.baseVolume = multiPlier
         slot.source     = Engine.assetPath("audio/" + file)
+        slot.busy       = true
         slot.volume     = 0
         slot.play()
         fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, multiPlier), fadeTime, false)
