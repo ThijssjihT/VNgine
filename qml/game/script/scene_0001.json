@@ -1,8 +1,8 @@
 {
     "id":               "scene_0001",
-    "author comments":  "These are optional, but kind of nice.
-        maybe they can even be multi line. I can make up whatever
-        key I want. They are not read, so that is nice, I guess.",
+    "author comments":  ["These are optional, but kind of nice.",
+        "They can even be multi line. I can make up whatever",
+        "key I want. They are not read, so that is nice, I guess."],
     "commands": [
 
         { "cmd": "set", "var": "chapter_title", "op": "set", "value": "Prologue" },
@@ -77,7 +77,7 @@
 
         {
             "cmd": "jump_if",
-            "condition": { "flag": "arachnophobia" },
+            "condition": { "setting": "arachnophobia" },
             "label": "arachnophobia"
         },
 

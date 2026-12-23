@@ -441,10 +441,6 @@ function evaluateCondition(cond) {
     else if (cond.setting !== undefined) {
         actualValue = getSetting(cond.setting)
     }
-    else if (cond.flag !== undefined) {
-        actualValue = variables[cond.flag]
-        if (actualValue === undefined) actualValue = getSetting(cond.flag)
-    }
     else {
         console.warn("undefined condition: " + JSON.stringify(cond))
         console.warn("treating as false")
