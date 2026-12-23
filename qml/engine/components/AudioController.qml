@@ -256,7 +256,7 @@ Item {
         playQueueTrack(element, next)
     }
 
-    function doSetMusic(tracks, loop, transition, fadeTime, volume, startIndex) {
+    function doSetMusic(tracks, loop, fadeTime, volume, startIndex) {
         if (tracks === undefined || tracks.length === 0) {
             console.warn("setMusic: needs a non-empty \"tracks\" list")
             return
@@ -273,7 +273,7 @@ Item {
         musicLoop   = (loop !== false)
         musicVolume = (volume !== undefined) ? volume : 1.0
 
-        var duration = (transition === "cut") ? 0 : (fadeTime !== undefined ? fadeTime : Constants.defaultAudioFadeTimes.musicCrossfade)
+        var duration = (fadeTime !== undefined ? fadeTime : Constants.defaultAudioFadeTimes.musicCrossfade)
         var fadeOut  = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         var fadeIn   = bgTrackAActive ? fadeVolumeB : fadeVolumeA
         var incoming = bgTrackAActive ? bgMusic_b : bgMusic_a
@@ -316,7 +316,7 @@ Item {
     function handleAudioBgAction(action) {
         switch (action.action) {
             case "setMusic":
-                doSetMusic(action.tracks, action.loop, action.transition, action.fadeTime, action.volume)
+                doSetMusic(action.tracks, action.loop, action.fadeTime, action.volume)
                 break
             case "setVolume":
                 doSetMusicVolume(action.volume, action.fadeTime)
@@ -352,7 +352,7 @@ Item {
         if (!blob) return
         if (blob.music) {
             var m = blob.music
-            doSetMusic(m.tracks, m.loop, "crossfade", Constants.defaultAudioFadeTimes.sessionReset, m.volume, m.index)
+            doSetMusic(m.tracks, m.loop, Constants.defaultAudioFadeTimes.sessionReset, m.volume, m.index)
         }
         (blob.loops || []).forEach(function (l) {
             playLoopFx(l.id, l.file, l.volume, Constants.defaultAudioFadeTimes.sessionReset)
