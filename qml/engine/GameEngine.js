@@ -52,6 +52,10 @@ function loadJson(url) {   // The start of this project. This is still original 
 function loadManifest(path) {
     gamePath = path;
     manifest = loadJson(path + "/game.json");
+    if (manifest.format === undefined)
+        console.warn("game.json: no \"format\" set. This engine expects \"format\": " + Constants.gameFormat)
+    else if (manifest.format !== Constants.gameFormat)
+        console.warn("game.json: written for format " + manifest.format + ", but this engine uses format " + Constants.gameFormat)
     return manifest;
 }
 

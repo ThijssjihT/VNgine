@@ -1,12 +1,15 @@
 .pragma library
 
-var appVersion = "0.5"
-var appRelease    = "0-prealpha"
+var gameFormat      = 1
+var saveFormat      = 1
 
-var dbName        = Qt.application.name
-var dbVersion     = "1.0"
-var dbDescription = "VNgine data"
-var dbSize        = 1000000
+var appVersion      = "0.5"
+var appRelease      = "0-prealpha"
+
+var dbName          = Qt.application.name
+var dbVersion       = "1.0"
+var dbDescription   = "VNgine data"
+var dbSize          = 1000000
 
 var thumbScreenFraction = 0.4   // as a fraction of screen width
 

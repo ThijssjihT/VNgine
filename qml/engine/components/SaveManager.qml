@@ -84,8 +84,8 @@ QtObject {
             tx.executeSql(
                         "INSERT OR REPLACE INTO saves " +
                         "(slot, scene_id, cmd_index, variables, screen, label, screenshot, saved_at) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                        [_pending.slot, _pending.sceneId, _pending.cmdIndex, JSON.stringify(_pending.variables), JSON.stringify(_pending.screen), _pending.presetLabel, screenshotPath, Math.floor(Date.now() / 1000) ])
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        [_pending.slot, Constants.saveFormat, _pending.sceneId, _pending.cmdIndex, JSON.stringify(_pending.variables), JSON.stringify(_pending.screen), _pending.presetLabel, screenshotPath, Math.floor(Date.now() / 1000) ])
         })
         clearSaveData()
         return true
@@ -244,6 +244,7 @@ QtObject {
             tx.executeSql(
                 "CREATE TABLE IF NOT EXISTS saves (" +
                 "  slot       INTEGER PRIMARY KEY, " +
+                "  format     INTEGER NOT NULL, " +
                 "  scene_id   TEXT    NOT NULL, " +
                 "  cmd_index  INTEGER NOT NULL, " +
                 "  variables  TEXT    NOT NULL, " +
