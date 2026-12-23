@@ -74,27 +74,27 @@
 
     "tagline": "A sample game to show developers how to use json file to script their game in VNgine",
 
-    "credits": {
-        "game_licence": [
+    "credits": [
+        [
             "A sample game made in and for VNgine, by Thijs Janssen",
             "Game, excluding engine and assets, are license free"
         ],
-        "asset1": [
+        [
             "Origami by Scott Buckley | www.scottbuckley.com.au",
             "Music promoted by https://www.chosic.com/free-music/all/",
             "Creative Commons CC BY 4.0",
             "https://creativecommons.org/licenses/by/4.0/"
         ],
-        "asset2": [
+        [
             "liisa",
             "originally: miki",
             "miki asset pack",
             "By Noraneko Games"
         ],
-        "asset3": [
+        [
             "sound effects:",
             "boink.mp3 by gargamel10",
             "tram_distant.mp3 by freesound_community"
         ]
-    }
+    ]
 }

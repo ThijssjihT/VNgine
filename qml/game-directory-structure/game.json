@@ -13,9 +13,9 @@
         }
     },
     "tagline": "One line about the game, shown under the banner.",
-    "credits": {
-        "game_licence": [
+    "credits": [
+        [
             "Written by you"
         ]
-    }
+    ]
 }
