@@ -6,7 +6,7 @@ QtObject {
 
     property string fullText:       ""
     property string visibleText:    ""
-    property int    speed:          "fast"   //Set from the scrollSpeed setting.
+    property string speed:          "fast"   //Set from the scrollSpeed setting.
     readonly property int   interval:   Constants.typewriterIntervals[speed]
     readonly property bool  animating:  _timer.running
 
