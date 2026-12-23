@@ -33,6 +33,7 @@ QtObject {
     }
 
     function set(key, value) {
+        if (_settings[key] === value) return
         _settings[key] = value
         _db.transaction(function(tx) { tx.executeSql("INSERT OR REPLACE INTO settings (key, value, type) VALUES (?, ?, ?)", [key, JSON.stringify(value), typeof value])})
         settingChanged(key, value)
