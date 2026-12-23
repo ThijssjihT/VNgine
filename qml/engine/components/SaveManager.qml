@@ -60,6 +60,7 @@ QtObject {
         _pending = {
             sceneId:        sceneId,        //What scene we are in
             cmdIndex:       commandIndex,   //What row we are on at this scene
+            anchor:         Engine.anchorFromIndex(commandIndex), //What row we are on counted from the nearest label
             variables:      variables,      //JS object containing all variables and their values
             screen:         screen,         //JS object containing instructions for building up everything the player sees and hears (graphics, text, styles, sound)
             presetLabel:    presetLabel,    //User overwritable save game label
@@ -83,9 +84,9 @@ QtObject {
         _db.transaction(function(tx) {
             tx.executeSql(
                         "INSERT OR REPLACE INTO saves " +
-                        "(slot, scene_id, cmd_index, variables, screen, label, screenshot, saved_at) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        [_pending.slot, Constants.saveFormat, _pending.sceneId, _pending.cmdIndex, JSON.stringify(_pending.variables), JSON.stringify(_pending.screen), _pending.presetLabel, screenshotPath, Math.floor(Date.now() / 1000) ])
+                        "(slot, format, scene_id, cmd_index, anchor_label, anchor_offset,variables, screen, label, screenshot, saved_at) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        [_pending.slot, Constants.saveFormat, _pending.sceneId, _pending.cmdIndex, _pending.anchor.label, _pending.anchor.offset, JSON.stringify(_pending.variables), JSON.stringify(_pending.screen), _pending.presetLabel, screenshotPath, Math.floor(Date.now() / 1000) ])
         })
         clearSaveData()
         return true
@@ -123,7 +124,7 @@ QtObject {
 
         _db.transaction(function(tx) {
             var rawdata = tx.executeSql(
-                        "SELECT scene_id, cmd_index, variables, screen, label, screenshot, saved_at " +
+                        "SELECT scene_id, cmd_index, anchor_label, anchor_offset, variables, screen, label, screenshot, saved_at " +
                         "FROM saves WHERE slot = ?",
                         [slot])
             if (rawdata.rows.length === 0) return
@@ -134,6 +135,7 @@ QtObject {
                 slot:           slot,
                 sceneId:        row.scene_id,
                 cmdIndex:       row.cmd_index,
+                anchor:         { label: row.anchor_label, offset: row.anchor_offset },
                 variables:      JSON.parse(row.variables),
                 screen:         JSON.parse(row.screen),
                 label:          row.label,
@@ -223,7 +225,7 @@ QtObject {
     function finishLoading() {
         if (!_pendingLoad) return
         Engine.loadScene(_pendingLoad.sceneId)
-        Engine.cmdIndex = _pendingLoad.cmdIndex
+        Engine.cmdIndex = Engine.indexFromAnchor(_pendingLoad.anchor, _pendingLoad.cmdIndex)
 
         // Default variables and values are loaded and will
         // be overwritten. This prevents errors when variables
@@ -243,15 +245,17 @@ QtObject {
         _db.transaction(function(tx) {
             tx.executeSql(
                 "CREATE TABLE IF NOT EXISTS saves (" +
-                "  slot       INTEGER PRIMARY KEY, " +
-                "  format     INTEGER NOT NULL, " +
-                "  scene_id   TEXT    NOT NULL, " +
-                "  cmd_index  INTEGER NOT NULL, " +
-                "  variables  TEXT    NOT NULL, " +
-                "  screen     TEXT, " +
-                "  label      TEXT, " +
-                "  screenshot TEXT, " +
-                "  saved_at   INTEGER NOT NULL)")
+                "  slot             INTEGER PRIMARY KEY, " +
+                "  format           INTEGER NOT NULL, " +
+                "  scene_id         TEXT    NOT NULL, " +
+                "  anchor_label     TEXT, " +
+                "  anchor_offset    INTEGER NOT NULL, " +
+                "  cmd_index        INTEGER NOT NULL, " +
+                "  variables        TEXT    NOT NULL, " +
+                "  screen           TEXT, " +
+                "  label            TEXT, " +
+                "  screenshot       TEXT, " +
+                "  saved_at         INTEGER NOT NULL)")
             tx.executeSql("CREATE TABLE IF NOT EXISTS flags (key TEXT PRIMARY KEY, value TEXT)")
         })
         ready = true

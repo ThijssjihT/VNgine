@@ -502,6 +502,25 @@ function jumpToLabel(name) {
     return false;
 }
 
+function anchorFromIndex(index) { //needed for saving, we save our location in the script counting from most recent label
+    var anchor      = { label: null, offset: index }
+    var bestIndex   = -1
+    for (var name in labelIndex) {
+        if (labelIndex[name] <= index && labelIndex[name] > bestIndex) {
+            bestIndex   = labelIndex[name]
+            anchor      = { label: name, offset: index - bestIndex }
+        }
+    }
+    return anchor
+}
+
+function indexFromAnchor(anchor, fallbackIndex) { //needed for loading
+    if (!anchor.label) return fallbackIndex     // no label above the save
+    if (labelIndex.hasOwnProperty(anchor.label)) return labelIndex[anchor.label] + anchor.offset
+    console.warn("Saved game: label \"" + anchor.label + "\" no longer exists in " + currentScene + ". Using the saved line number instead.")
+    return fallbackIndex
+}
+
 function resolveSetValue(cmd) {
     if (cmd.from) {
         if (cmd.from.var !== undefined) {
