@@ -1,4 +1,6 @@
 {
+    "format": 1,
+
     "title": "My game",
     "version": "0.1.0",
     "default_language": "en",

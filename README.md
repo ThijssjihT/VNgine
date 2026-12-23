@@ -139,6 +139,7 @@ qml/game/
 
 ```json
 {
+    "format": 1,
     "title": "My Story",
     "version": "1.0.0",
     "default_language": "en",

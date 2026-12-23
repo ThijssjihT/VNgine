@@ -108,7 +108,7 @@ Page {
                     menu: ContextMenu {
                         Repeater {
                             model: options
-                            MenuItem { text: Constants.languageNames[modelData] || modelDatatext: modelData }
+                            MenuItem { text: Constants.languageNames[modelData] || modelData }
                         }
                     }
                 }

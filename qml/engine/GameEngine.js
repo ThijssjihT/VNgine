@@ -1,4 +1,5 @@
 .pragma library
+.import "components/Constants.js" as Constants
 
 var manifest        = null;         //variable to store game manifest that contains loading instructions
 var variables       = {};           //object that holds all variables declared in the manifest, for the engine to reference
