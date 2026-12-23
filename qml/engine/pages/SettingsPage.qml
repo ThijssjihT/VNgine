@@ -34,9 +34,11 @@ Page {
             SectionHeader { text: qsTr("Text") }
 
             ComboBox {
+                readonly property var   speeds: ["slow", "fast", "instant"]
+
                 label:                  qsTr("Text scroll speed")
-                currentIndex:           Components.Settings.get("scrollSpeed")
-                onCurrentIndexChanged:  Components.Settings.set("scrollSpeed", currentIndex)
+                currentIndex:           speeds.indexOf(Components.Settings.get("scrollSpeed"))
+                onCurrentIndexChanged:  Components.Settings.set("scrollSpeed", speeds[currentIndex])
                 menu: ContextMenu {
                     MenuItem { text: qsTr("Slow") }
                     MenuItem { text: qsTr("Fast") }

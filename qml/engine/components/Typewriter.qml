@@ -6,7 +6,7 @@ QtObject {
 
     property string fullText:       ""
     property string visibleText:    ""
-    property int    speed:          1   // 0 slow, 1 fast, 2 instant. Set from the scrollSpeed setting.
+    property int    speed:          "fast"   //Set from the scrollSpeed setting.
     readonly property int   interval:   Constants.typewriterIntervals[speed]
     readonly property bool  animating:  _timer.running
 
@@ -23,7 +23,7 @@ QtObject {
     }
 
     function start(text) {
-        if (speed === 2) {
+        if (speed === "instant") {
             setImmediate(text)
             return
         }
