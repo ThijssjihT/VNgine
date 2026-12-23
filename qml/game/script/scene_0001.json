@@ -120,7 +120,7 @@
         { "cmd": "say", "speaker": "Liisa", "text": "Thought so." },
         { "cmd": "say", "speaker": "Player", "text": "Okay, but this is real life. It isn't a visual novel. Right? Right?" },
         { "cmd": "say", "speaker": "Liisa", "text": "Of course it is. We are inside a game." },
-        { "cmd": "say", "speaker": "Player", "text": "Well, if would have been a game, I am sure it would have looked a bit better." },
+        { "cmd": "say", "speaker": "Player", "text": "Well, if this would have been a game, I am sure it would have looked a bit better." },
 
         { "cmd": "style", "category": "textbox", "style": "colorful_textbox" },
         { "cmd": "style", "category": "choice", "style": "flashy_choice" },
