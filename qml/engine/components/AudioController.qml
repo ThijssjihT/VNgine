@@ -151,7 +151,7 @@ Item {
 
     function applyLoopingFXVolume() {
         loopPool.forEach(function(slot) {
-            if (slot.busy) {
+            if (slot.busy && !slot.fader.stopOnFinish) {
                 fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, slot.baseVolume), Constants.defaultAudioFadeTimes.volumeSlider, false)
             }
         })
