@@ -16,7 +16,7 @@ ApplicationWindow {
             Engine.loadManifest(Qt.resolvedUrl("../../game"))
         } catch(e) {
             console.warn("GameCheck error: " + e.message)
-            return [e.message]                                          // Nothing else can be checked without game.json
+            return [e.message]                                      // Nothing else can be checked without game.json
         }
 
         var startTime   = Date.now()
@@ -29,7 +29,7 @@ ApplicationWindow {
 
     Component.onCompleted: {
         var errors = findErrors()   // Load the game manifest, and check the entire game for errors
-        if (errors.length > 0) {                                        // Don't start a game with mistakes in it
+        if (errors.length > 0) {    // Don't start a game with mistakes in it
             pageStack.push(Qt.resolvedUrl("../pages/ErrorPage.qml"), { errors: errors }, PageStackAction.Immediate)
             return
         }
