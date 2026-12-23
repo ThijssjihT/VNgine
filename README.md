@@ -52,12 +52,7 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 
 ### Scripting pitfalls
 - A loop made only of `jump` / `jump_if` commands, with no `say` or `choice` in it, crashes the game with a stack overflow instead of looping.
-- Duplicate labels in a scene are not an error: the last one wins and the earlier one becomes unreachable.
 - A `choice` whose options all have conditions that evaluate to false is skipped entirely, so the player never sees the menu.
-- `set` copies a value from a variable or setting with a `from` block. `from_setting` is not supported.
-- Choice options route with `label` / `scene`, not `next`.
-- Variables and settings share one lookup namespace. A variable and a setting with the same name shadow each other.
-- `mul` on a variable that was never set gives 0.
 
 ### Limits
 - Toggles, dropdowns, text fields and sliders are designed for at most four each. The engine does not enforce this, but only four are supported in the design.
