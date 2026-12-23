@@ -1,6 +1,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components" as Components
+import "../components/Constants.js" as Constants
 import "../GameEngine.js" as Engine
 
 Page {
@@ -107,7 +108,7 @@ Page {
                     menu: ContextMenu {
                         Repeater {
                             model: options
-                            MenuItem { text: modelData }
+                            MenuItem { text: Constants.languageNames[modelData] || modelDatatext: modelData }
                         }
                     }
                 }

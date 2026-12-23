@@ -36,3 +36,29 @@ var defaultAudioFadeTimes = {
     storyEnds:          500,
     sessionReset:       200
 }
+
+//AI generated list:
+// How languages are shown in Settings. Codes that are not listed are shown as the code itself.
+var languageNames = {
+    cs: "Čeština",
+    da: "Dansk",
+    de: "Deutsch",
+    en: "English",
+    es: "Español",
+    et: "Eesti",
+    fi: "Suomi",
+    fr: "Français",
+    hu: "Magyar",
+    it: "Italiano",
+    ja: "日本語",
+    ko: "한국어",
+    nb: "Norsk bokmål",
+    nl: "Nederlands",
+    pl: "Polski",
+    pt: "Português",
+    ru: "Русский",
+    sv: "Svenska",
+    tr: "Türkçe",
+    uk: "Українська",
+    zh: "中文"
+}

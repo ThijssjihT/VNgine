@@ -1,5 +1,5 @@
 {
-    "format": 1
+    "format": 1,
 
     "title": "VNgine sample game",
     "version": "0.1.0",
@@ -18,13 +18,13 @@
     "languages": {
         "text": {
             "label": "Language",
-            "options": ["English", "Nederlands"],
-            "default": "English"
+            "options": ["en", "nl"],
+            "default": "en"
         },
         "voice": {
             "label": "Voice",
-            "options": ["English", "Japanese"],
-            "default": "English"
+            "options": ["en", "ja"],
+            "default": "en"
         }
     },
 
