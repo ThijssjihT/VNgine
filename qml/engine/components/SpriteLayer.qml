@@ -75,15 +75,10 @@ Item {
     }
 
     function show(sId, src, pos) {
-        if (pos === undefined) {
-            pos = "center"
-            console.warn("Position not set for sprite \"" + sId + "\" \"" + src + "\"")
-            console.warn("Default to center position for sprite \"" + sId + "\"")
-        }
         for (var i = 0; i < spriteModel.count; i++) {
             if (spriteModel.get(i).spriteId === sId) {
-                spriteModel.setProperty(i, "spriteSource", src)
-                spriteModel.setProperty(i, "position", pos)
+                if (src !== undefined) spriteModel.setProperty(i, "spriteSource", src)
+                if (pos !== undefined) spriteModel.setProperty(i, "position", pos)
                 /*
                   We can't set a x and y position here, because it will need to reference
                   object sizes, like the size of the sprite and such. At the point where
@@ -93,6 +88,11 @@ Item {
                 */
                 return
             }
+        }
+        if (pos === undefined) {
+            pos = "center"
+            console.warn("Position not set for sprite \"" + sId + "\" \"" + src + "\"")
+            console.warn("Default to center position for sprite \"" + sId + "\"")
         }
         spriteModel.append({ "spriteId": sId, "spriteSource": src, "position": pos })
     }
