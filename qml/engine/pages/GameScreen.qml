@@ -419,7 +419,7 @@ Page {
             Image {
                 id:             background
                 anchors.fill:   parent
-                source:         Engine.assetPath(currentBg)
+                source:         currentBg === "" ? "" : Engine.assetPath("bg/" + currentBg)
                 fillMode:       Image.PreserveAspectCrop  //Crop, or black borders? Maybe in the game.json?
             }
 

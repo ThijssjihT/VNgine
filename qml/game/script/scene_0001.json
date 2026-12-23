@@ -8,7 +8,7 @@
         { "cmd": "set", "var": "chapter_title", "op": "set", "value": "Prologue" },
         { "cmd": "show_hud", "var": "chapter_title", "visible": true },
 
-        { "cmd": "bg",    "image": "bg/centre_exterior_evening.png", "transition": "fade" },
+        { "cmd": "bg",    "image": "centre_exterior_evening.png", "transition": "fade" },
         { "cmd": "audio_bg", "action": "setMusic", "tracks": ["music/Origami.mp3"], "transition": "crossfade", "fadeTime": 800 },
         { "cmd": "audio_fx", "file": "sfx/tram_distant.mp3" },
 
