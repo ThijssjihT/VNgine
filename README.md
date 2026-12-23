@@ -3,9 +3,9 @@ A visual novel game engine for SailfishOS
 
 ## Status
 
-⚠️ **Under active development.** The engine is not yet ready for production use. Documented functionality may be missing or functionally discrepant.
+⚠️ **Under active development.** VNgine is pre-alpha (version 0.5). The engine is not yet ready for production use. Documented functionality may be missing or functionally discrepant.
 
-⚠️ **Parts of the code is written with help of AI.** AI is used to give small code snippet examples, to help with bugs, and to generate repetitive work from a human made original. This used to say "co-written by AI" but these parts of the code have by now been re**written by a human**, apart from a few tiny snippets. They are clearly marked in the source.
+⚠️ **Parts of the code are written with help of AI.** AI is used to give small code snippet examples, to help with bugs, and to generate repetitive work from a human made original. This used to say "co-written by AI" but these parts of the code have by now been re**written by a human**, apart from a few tiny snippets. They are clearly marked in the source.
 
 ## Overview
 VNgine is used to build visual novel games. VN developers using VNgine bundle their game with the engine in a complete package, installed directly from the store or any other distribution channel. There is no separate engine installation, and no game library browsing. Your game is a single self-contained app.
@@ -13,8 +13,8 @@ VNgine is used to build visual novel games. VN developers using VNgine bundle th
 You provide the story scripts, assets and metadata. The engine handles rendering, input, saves, settings and localisation.
 
 ### Design philosophy
-- **Bundled engine.** Your game is a self contained application, with ease of use of your game's user in mind. Players download the game directly from Harbour or other distribution channels. There is no need for installing a seperate engine or browsing game libraries.
-- **SailfishOS feel.** VNgine follows the Sailfish UI conventions as much as possible. Pull-down menus, page stack navigation, every thing is there. Your game will feel right at home on SailfishOS
+- **Bundled engine.** Your game is a self contained application, with ease of use of your game's user in mind. Players download the game directly from Harbour or other distribution channels. There is no need for installing a separate engine or browsing game libraries.
+- **SailfishOS feel.** VNgine follows the Sailfish UI conventions as much as possible. Pull-down menus, page stack navigation, everything is there. Your game will feel right at home on SailfishOS.
 - **Harbour-first.** VNgine and base games target Harbour compliance.
 
 ## Known issues
@@ -23,7 +23,7 @@ VNgine is pre-alpha. The following are known and not yet fixed.
 
 ### Not yet implemented
 These commands are accepted in scripts but currently do nothing. The engine logs "Unknown command, skipping" and carries on.
- 
+
 - `wait`
 - `show_hud`, and the HUD itself
 - `audio_voice` (voiced lines)
@@ -35,8 +35,20 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 - `end` fades out the audio and returns to the title page. There is no end card yet, and nothing records which ending was reached.
 - Running off the end of a scene (no `jump` or `end` as its last command) logs a warning and also returns to the title page.
 
-### Styling
+### Settings
+- **Auto-advance:** the switch and the delay slider are shown in Settings, but nothing uses them yet.
+
+### Saves
+- Saving into a slot that is already in use overwrites it without asking for confirmation.
+- Save thumbnails are stored at full screen size, so every save takes more space than needed.
+
+### Audio
+- Music and looping effects keep playing when the app is minimised or the screen is locked.
+
+### Styling and layout
 - **HUD style:** can be defined, but there is nothing to apply it to yet.
+- **Long dialogue:** text is not clipped or scaled to fit. A line that is too long for the textbox spills out of it, so keep lines short.
+- **Many choice options:** the choice menu does not scroll. Options beyond what fits on the screen run off it.
 
 ### Scripting pitfalls
 - A loop made only of `jump` / `jump_if` commands, with no `say` or `choice` in it, crashes the game with a stack overflow instead of looping.
@@ -90,7 +102,7 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 Optionally, AI written tools are available to help with app development on https://thijssjiht.github.io/vngine-web/
 
 Create a new qml app in the Sailfish OS IDE.
-Set `Permissions=Audio` in the `[X-Sailjail]` section of the .desktop file 
+Set `Permissions=Audio` in the `[X-Sailjail]` section of the .desktop file.
 Your template's root QML file should become the two line:
 ```
 import "engine/components" as Components
@@ -182,5 +194,3 @@ qml/game/
     }
 }
 ```
-
-
