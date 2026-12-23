@@ -39,9 +39,9 @@ Page {
     ListModel { id: choiceModel}
 
     function applyJump(target) {
+        if (target.scene)       Engine.loadScene(target.scene)
         if (target.label)       Engine.jumpToLabel(target.label)
-        else if (target.scene)  Engine.loadScene(target.scene)
-        else {
+        if (!target.label && !target.scene){
             // Does nothing if no key is present
             // This is deliberate, and not an unhandled branch
             // The game will just continue with the next line

@@ -52,7 +52,6 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 
 ### Scripting pitfalls
 - A loop made only of `jump` / `jump_if` commands, with no `say` or `choice` in it, crashes the game with a stack overflow instead of looping.
-- If a `jump` has both `label` and `scene`, `label` wins and `scene` is silently ignored.
 - Duplicate labels in a scene are not an error: the last one wins and the earlier one becomes unreachable.
 - A `choice` whose options all have conditions that evaluate to false is skipped entirely, so the player never sees the menu.
 - `set` copies a value from a variable or setting with a `from` block. `from_setting` is not supported.
