@@ -198,7 +198,7 @@ QtObject {
 
         _db.transaction(function(tx) {
             var rawdata = tx.executeSql(
-                "SELECT scene_id, cmd_index, variables, screen, label, screenshot, saved_at, slot " +
+                "SELECT scene_id, cmd_index, anchor_label, anchor_offset, variables, screen, label, screenshot, saved_at, slot " +
                 "FROM saves ORDER BY saved_at DESC LIMIT 1")
 
             if (rawdata.rows.length === 0) return
@@ -209,6 +209,7 @@ QtObject {
                 slot:       row.slot,
                 sceneId:    row.scene_id,
                 cmdIndex:   row.cmd_index,
+                anchor:     { label: row.anchor_label, offset: row.anchor_offset },
                 variables:  JSON.parse(row.variables),
                 screen:     JSON.parse(row.screen),
                 label:      row.label,
