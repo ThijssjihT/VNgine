@@ -25,3 +25,11 @@ var textSettings = {
 }
 
 var typewriterIntervals = [40, 15, 0] // ms per character, indexed by scrollSpeed: 0 slow, 1 fast, 2 instant
+
+var defaultAudioFadeTimes = {
+    musicCrossfade:     800,
+    musicFade:          800,
+    volumeSlider:       100,
+    storyEnds:          500,
+    sessionReset:       200
+}

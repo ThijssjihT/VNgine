@@ -3,6 +3,7 @@ import QtQuick 2.6
 import QtMultimedia 5.0
 import Sailfish.Silica 1.0
 import "../GameEngine.js" as Engine
+import "./Constants.js" as Constants
 import "."
 
 Item {
@@ -11,7 +12,6 @@ Item {
     property int    musicIndex:     0       //track in the queue
     property bool   musicLoop:      true
     property real   musicVolume:    1.0
-    readonly property int       defaultFadeDuration:    800
     readonly property string    musicChannel:           "music"
     readonly property string    gamefxChannel:          "game_fx"
     readonly property string    loopingfxChannel:       "looping_fx"
@@ -89,7 +89,12 @@ Item {
         for (var i = 0; i < loopPool.length; i++) {
             if (!loopPool[i].busy) return loopPool[i]
         }
-        return null
+        // no free slot is found, let's reuse one that is fading out
+        for (var j = 0; j < loopPool.length; j++) {
+            if (loopPool[j].fader.stopOnFinish) return loopPool[j]
+        }
+
+        return null //there are no free slots in the pool :(
     }
 
     function playLoopFx(id, file, volume, fadeTime) {
@@ -144,10 +149,10 @@ Item {
         })
     }
 
-    function applyLoopingFXVolume(fadeTime) {
+    function applyLoopingFXVolume() {
         loopPool.forEach(function(slot) {
             if (slot.busy) {
-                fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, slot.baseVolume), 100, false)
+                fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, slot.baseVolume), Constants.defaultAudioFadeTimes.volumeSlider, false)
             }
         })
     }
@@ -211,7 +216,7 @@ Item {
     function applyMusicVolume() {
         if (musicQueue.length === 0) return
         var animation = bgTrackAActive ? fadeVolumeA : fadeVolumeB
-        fadeVolume(animation, effectiveVolume(musicChannel, musicVolume), 100, false)
+        fadeVolume(animation, effectiveVolume(musicChannel, musicVolume), Constants.defaultAudioFadeTimes.volumeSlider, false)
     }
 
     function effectiveVolume(channelKey, multiplier) {
@@ -227,7 +232,7 @@ Item {
 
         //Set up the animation
         animation.stopOnFinish  = !!stopOnFinish
-        animation.duration      = duration || 0
+        animation.duration      = (duration !== undefined) ? duration : Constants.defaultAudioFadeTimes.musicFade
         animation.to            = endVolume
         animation.start()
     }
@@ -261,7 +266,7 @@ Item {
         musicLoop   = (loop !== false)
         musicVolume = (volume !== undefined) ? volume : 1.0
 
-        var duration = (transition === "cut") ? 0 : (fadeTime !== undefined ? fadeTime : defaultFadeDuration)
+        var duration = (transition === "cut") ? 0 : (fadeTime !== undefined ? fadeTime : Constants.defaultAudioFadeTimes.musicCrossfade)
         var fadeOut  = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         var fadeIn   = bgTrackAActive ? fadeVolumeB : fadeVolumeA
         var incoming = bgTrackAActive ? bgMusic_b : bgMusic_a
@@ -320,7 +325,7 @@ Item {
         var loops = []
         for (var i = 0; i < loopPool.length; i++) {
             var s = loopPool[i]
-            if (s.busy) loops.push({ id: s.loopId, file: s.file, volume: s.baseVolume})
+            if (s.busy && !s.fader.stopOnFinish) loops.push({ id: s.loopId, file: s.file, volume: s.baseVolume})
         }
         var music = (musicQueue.length === 0) ? null : { tracks: musicQueue, index: musicIndex, loop: musicLoop, volume: musicVolume }
         return {
@@ -336,7 +341,7 @@ Item {
             doSetMusic(m.tracks, m.loop, "cut", 0, m.volume, m.index)
         }
         (blob.loops || []).forEach(function (l) {
-            playLoopFx(l.id, l.file, l.volume)
+            playLoopFx(l.id, l.file, l.volume, 0)
         } )
     }
 }

@@ -198,7 +198,7 @@ Page {
                                 choice: Engine.defaultStyles.choice,
                                 hud: Engine.defaultStyles.hud }
         typewriter.speed    = Components.Settings.get("scrollSpeed")
-        Components.AudioController.stopAll(100)
+        Components.AudioController.stopAll(Constants.defaultAudioFadeTimes.sessionReset)
     }
 
     onStatusChanged: {
@@ -359,7 +359,7 @@ Page {
 
     function returnToTitle() {
         playable = false
-        Components.AudioController.stopAll(200)
+        Components.AudioController.stopAll(Constants.defaultAudioFadeTimes.storyEnds)
         if (pageStack.currentPage === gameScreen) pageStack.push(Qt.resolvedUrl("../pages/TitlePage.qml"), {gameScreen: gameScreen, hasPreloadedSave: false}, PageStackAction.Immediate)
     }
 
