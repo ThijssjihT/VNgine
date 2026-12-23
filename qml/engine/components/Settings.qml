@@ -23,8 +23,8 @@ QtObject {
         _loadFromDatabase()
     }
 
-    function get(key) {
-        if (_settings.hasOwnProperty(key))
+    function get(key, fromScript) {
+        if (_settings.hasOwnProperty(key) && !fromScript)
             return _settings[key]
         if (_keyIndex.hasOwnProperty(key))
             return _settings[_keyIndex[key]]

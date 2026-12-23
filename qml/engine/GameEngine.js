@@ -32,7 +32,7 @@ function assetPath(rel) {
 }
 
 function getSetting(key) {
-    if (settingsProvider) return settingsProvider(key)
+    if (settingsProvider) return settingsProvider(key, true)  // true for all settings the author made in game.json. This prevents settings naming collision.
     console.warn ("Setting " + key + " requested before settings initialization")
     return undefined
 }
