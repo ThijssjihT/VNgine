@@ -338,10 +338,10 @@ Item {
         if (!blob) return
         if (blob.music) {
             var m = blob.music
-            doSetMusic(m.tracks, m.loop, "cut", 0, m.volume, m.index)
+            doSetMusic(m.tracks, m.loop, "crossfade", Constants.defaultAudioFadeTimes.sessionReset, m.volume, m.index)
         }
         (blob.loops || []).forEach(function (l) {
-            playLoopFx(l.id, l.file, l.volume, 0)
+            playLoopFx(l.id, l.file, l.volume, Constants.defaultAudioFadeTimes.sessionReset)
         } )
     }
 }
