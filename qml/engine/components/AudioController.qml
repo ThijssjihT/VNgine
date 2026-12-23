@@ -261,6 +261,13 @@ Item {
             console.warn("setMusic: needs a non-empty \"tracks\" list")
             return
         }
+
+        if (isPlayingMusic(tracks, loop)) { //Don't restart music that is already playing
+            doResume()
+            doSetMusicVolume((volume !== undefined) ? volume : 1.0, fadeTime)
+            return
+        }
+
         musicQueue  = tracks
         musicIndex  = (startIndex !== undefined && startIndex < tracks.length) ? startIndex : 0
         musicLoop   = (loop !== false)
@@ -275,6 +282,13 @@ Item {
         playQueueTrack(incoming, musicIndex)
         fadeVolume(fadeIn, effectiveVolume(musicChannel, volume), duration, false)
         bgTrackAActive = !bgTrackAActive
+    }
+
+    function isPlayingMusic(tracks, loop) {
+        var active = bgTrackAActive ? bgMusic_a : bgMusic_b
+        if (active.playbackState === Audio.StoppedState) return false
+        if (musicLoop !== (loop !== false)) return false
+        return JSON.stringify(musicQueue) === JSON.stringify(tracks)
     }
 
     function doSetMusicVolume(multiplier, fadeTime) {
