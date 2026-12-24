@@ -248,7 +248,7 @@ Page {
             break
 
         case "bg":
-            currentBg = command.image
+            currentBg = command.file
             processNext()  //immediately process next command
             break
 
@@ -291,7 +291,7 @@ Page {
             break
 
         case "sprite":
-            spriteLayer.show(command.id, command.image, command.position)
+            spriteLayer.show(command.id, command.file, command.position)
             processNext()
             break
 

@@ -27,7 +27,7 @@ VNgine is pre-alpha. The following are known and not yet fixed.
 These commands are accepted in scripts but currently do nothing. The engine logs "Unknown command, skipping" and carries on.
 
 - `wait`
-- `show_hud`, and the HUD itself
+- `hud`, and the HUD itself
 - `audio_voice` (voiced lines)
 - `transition` on `bg` and `sprite_remove` (backgrounds and sprites change instantly)
 - `text_key` localisation: lines using a `text_key` show the key in brackets instead of translated text
@@ -167,8 +167,8 @@ qml/game/
 {
     "id": "scene_0000",
     "commands": [
-        { "cmd": "bg", "image": "forest_day.jpg" },
-        { "cmd": "sprite", "id": "alice", "image": "alice_happy.png", "position": "center" },
+        { "cmd": "bg", "file": "forest_day.jpg" },
+        { "cmd": "sprite", "id": "alice", "file": "alice_happy.png", "position": "center" },
         { "cmd": "say", "speaker": "Alice", "text_key": "s0000_01" },
         { "cmd": "say", "speaker": null, "text": "The leaves whisper." },
         { "cmd": "jump", "scene": "scene_0001" }

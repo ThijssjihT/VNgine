@@ -544,10 +544,10 @@ function applySet(name, op, value) {
         console.warn("applySet: undefined value for '" + name + "', op '" + op + "' — ignoring");
         return;
     }
-    if (op === "set")      variables[name] = value;
-    else if (op === "add") variables[name] = (variables[name] || 0) + value;
-    else if (op === "sub") variables[name] = (variables[name] || 0) - value;
-    else if (op === "mul") variables[name] = (variables[name] || 0) * value;
+    if (op === undefined || op === "set")   variables[name] = value;
+    else if (op === "add")      variables[name] = (variables[name] || 0) + value;
+    else if (op === "sub")      variables[name] = (variables[name] || 0) - value;
+    else if (op === "mul")      variables[name] = (variables[name] || 0) * value;
     else console.warn("Unknown set op: " + op);
 }
 

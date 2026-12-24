@@ -8,14 +8,14 @@
         { "cmd": "set", "var": "chapter_title", "op": "set", "value": "Prologue" },
         { "cmd": "show_hud", "var": "chapter_title", "visible": true },
 
-        { "cmd": "bg",    "image": "centre_exterior_evening.png", "transition": "fade" },
+        { "cmd": "bg",    "file": "centre_exterior_evening.png", "transition": "fade" },
         { "cmd": "audio_music", "action": "play", "tracks": ["music/Origami.mp3"], "transition": "crossfade", "fade_duration": 800 },
         { "cmd": "audio_sfx", "file": "sfx/tram_distant.mp3" },
 
         { "cmd": "say", "speaker": null, "text": "You are at your local community center. Just in front of it is a notice board." },
         { "cmd": "say", "speaker": null, "text": "Every time you've been here, you passed it, paying it no mind. But this time, your eyes are drawn to a peculiar piece of paper." },
 
-        { "cmd": "bg",    "image": "noticeboard_closeup.png", "transition": "fade" },
+        { "cmd": "bg",    "file": "noticeboard_closeup.png", "transition": "fade" },
 
         { "cmd": "say", "speaker": "Paper on the notice board", "text": "Once upon a time, a hobby programmer finally started working on his goal of making an awesome game engine." },
         { "cmd": "say", "speaker": "Paper on the notice board", "text": "A few weeks of hard work later, the results speak for themselves." },
@@ -27,7 +27,7 @@
 
         { "cmd": "say", "speaker": "Player", "text": "NO WAY! IT CAN'T BE!" },
 
-        { "cmd": "bg", "image": "centre_exterior_evening.png", "transition": "fade" },
+        { "cmd": "bg", "file": "centre_exterior_evening.png", "transition": "fade" },
 
         { "cmd": "say", "speaker": "Player", "text": "I am inside a game? And not even a good game? Just a sample game, to show off what the engine can do?" },
         { "cmd": "say", "speaker": "Player", "text": "No, no, no. That can't be true. Right? Oh my... This can't be happening to me." },
@@ -35,11 +35,11 @@
         { "cmd": "say", "speaker": "Player", "text": "How did I not see the AI generated content? I should have noticed sooner." },
         { "cmd": "say", "speaker": "Player", "text": "All right. Just keep calm. I can fix this. Yes. I'll just have to have faith in myself. I can escape this. I'll pay good notice of everything around me. I'll learn about this gameworld. And when I understand everything, I'll be able to escape." },
         
-        { "cmd": "sprite", "id": "liisa", "image": "liisaBlink.json", "position": "center" },
+        { "cmd": "sprite", "id": "liisa", "file": "liisaBlink.json", "position": "center" },
         { "cmd": "say", "speaker": "Liisa", "text": "%player_title%? Are you okay?" },
         { "cmd": "say", "speaker": "Liisa", "text": "You look like you've seen a ghost." },
 
-        { "cmd": "sprite", "id": "liisa", "image": "liisaBlink.json", "position": "right" },
+        { "cmd": "sprite", "id": "liisa", "file": "liisaBlink.json", "position": "right" },
         { "cmd": "say", "speaker": "Player", "text": "%player_title%?" },
         { "cmd": "say", "speaker": "Liisa", "text": "You know I'm calling you that, because that's what you put into the textfields in the settings, right?" },
         { "cmd": "say", "speaker": "Liisa", "text": "Let's see what else is in the settings..." },
