@@ -309,6 +309,10 @@ Item {
     }
 
     function doSetMusicVolume(multiplier, fadeTime) {
+        if (multiplier === undefined) {
+            console.warn("audio_music: set_volume needs a \"volume\"")
+            return
+        }
         var fadeAnimationSelect = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         musicVolume = multiplier
         fadeVolume(fadeAnimationSelect, effectiveVolume(musicChannel, multiplier), fadeTime, false)
