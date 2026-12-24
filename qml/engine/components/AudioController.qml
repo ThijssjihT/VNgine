@@ -64,16 +64,16 @@ Item {
     function handleAudioLoopAction(action) {
         switch (action.action) {
             case "play":
-                playLoopFx(action.id, action.file, action.volume, action.fadeTime)
+                playLoopFx(action.id, action.file, action.volume, action.fade_duration)
                 break
             case "set_volume":
-                setLoopFxVolume(action.id, action.volume, action.fadeTime)
+                setLoopFxVolume(action.id, action.volume, action.fade_duration)
                 break
             case "stop":
-                stopLoopFx(action.id, action.fadeTime)
+                stopLoopFx(action.id, action.fade_duration)
                 break
             case "stop_all":
-                stopAllLoopFx(action.fadeTime)
+                stopAllLoopFx(action.fade_duration)
                 break
             default:
                 console.warn("audio_ambience: unknown action \"" + action.action + "\"")
@@ -333,13 +333,13 @@ Item {
     function handleAudioBgAction(action) {
         switch (action.action) {
             case "play":
-                doSetMusic(action.tracks, action.loop, action.fadeTime, action.volume)
+                doSetMusic(action.tracks, action.loop, action.fade_duration, action.volume)
                 break
             case "set_volume":
-                doSetMusicVolume(action.volume, action.fadeTime)
+                doSetMusicVolume(action.volume, action.fade_duration)
                 break
             case "stop":
-                doStop(action.fadeTime)
+                doStop(action.fade_duration)
                 break
             case "pause":
                 doPause()
