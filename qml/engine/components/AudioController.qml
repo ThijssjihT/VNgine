@@ -13,9 +13,9 @@ Item {
     property bool   musicLoop:      true
     property real   musicVolume:    1.0
     readonly property string    musicChannel:           "music"
-    readonly property string    gamefxChannel:          "game_fx"
-    readonly property string    loopingfxChannel:       "looping_fx"
-    readonly property string    textfxChannel:          "text_fx"
+    readonly property string    gamefxChannel:          "sfx"
+    readonly property string    loopingfxChannel:       "ambience"
+    readonly property string    textfxChannel:          "text_sfx"
     readonly property string    voiceChannel:           "voice"
 
     Connections {
@@ -42,7 +42,7 @@ Item {
 
     function playSfx(file, volume) {
         if (file === undefined) {
-            console.warn("audio_fx: missing \"file\"")
+            console.warn("audio_sfx: missing \"file\"")
             return
         }
         for (var i = 0; i < sfxPool.length; i++) {
@@ -57,7 +57,7 @@ Item {
         }
         console.warn("audio_sfx: all " + sfxPool.length + " slots busy, skipping " + file)
         console.warn("Please check for using sfx for music or other long files")
-        console.warn("or consider using audio_loop")
+        console.warn("or consider using audio_ambience")
         console.warn("You may add extra slots by modifying AudioController.qml")
     }
 
@@ -73,7 +73,7 @@ Item {
                 stopAllLoopFx(action.fadeTime)
                 break
             default:
-                console.warn("audio_loop: unknown action \"" + action.action + "\"")
+                console.warn("audio_ambience: unknown action \"" + action.action + "\"")
                 break
         }
     }
@@ -99,11 +99,11 @@ Item {
 
     function playLoopFx(id, file, volume, fadeTime) {
         if (file === undefined) {
-            console.warn("audio_loop: missing \"file\"")
+            console.warn("audio_ambience: missing \"file\"")
             return
         }
         if (id === undefined) {
-            console.warn("audio_loop: no id set for " + file)
+            console.warn("audio_ambience: no id set for " + file)
             return
         }
         var multiPlier  = (volume !== undefined) ? volume : 1.0
@@ -118,7 +118,7 @@ Item {
 
         if (slot === null) slot = findFreeLoopSlot()
         if (slot === null) {
-            console.warn("audio_loop: all " + loopPool.length + " slots busy, skipping " + file)
+            console.warn("audio_ambience: all " + loopPool.length + " slots busy, skipping " + file)
             console.warn("You may add extra slots by modifying AudioController.qml")
             return
         }

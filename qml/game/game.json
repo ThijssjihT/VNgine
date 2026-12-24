@@ -12,7 +12,7 @@
 
     "audio_channels": {
         "music": { "label": "Music", "default": 60 },
-        "looping_fx": { "hidden": true }
+        "ambience": { "hidden": true }
     },
 
     "languages": {

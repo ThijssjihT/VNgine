@@ -24,7 +24,7 @@ Item {
         loops:     Audio.Infinite
         onStopped: busy = false
         onError: {
-            console.warn("looping_fx failed: " + errorString)
+            console.warn("audio_ambience failed: " + errorString)
             stop()
             busy = false
         }

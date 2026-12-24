@@ -82,7 +82,7 @@ The engine checks the whole game when it starts. If it finds a mistake, such as 
 ### In development
 - Adjustable speaker colors
 - Title card screens
-- Audio: text effects, character voice
+- Audio: text sounds, character voice
 
 ### Planned
 - HUD for displaying game variables
@@ -142,7 +142,7 @@ qml/game/
     "entry_scene": "scene_0000",
     "audio_channels": {
         "music":      { "label": "Music", "default": 60 },
-        "looping_fx": { "hidden": true }
+        "ambience":   { "hidden": true }
     },
     "languages": {},
     "toggles": {},

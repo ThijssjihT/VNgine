@@ -325,17 +325,17 @@ Page {
             processNext()
             break
 
-        case "audio_bg":
+        case "audio_music":
             Components.AudioController.handleAudioBgAction(command)
             processNext()
             break
 
-        case "audio_fx":
+        case "audio_sfx":
             Components.AudioController.playSfx(command.file, command.volume)
             processNext()
             break
 
-        case "audio_loop":
+        case "audio_ambience":
             Components.AudioController.handleAudioLoopAction(command)
             processNext()
             break

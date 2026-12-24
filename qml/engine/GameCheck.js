@@ -13,7 +13,7 @@
 */
 
 var KNOWN_COMMANDS = ["say", "bg", "sprite", "sprite_remove", "set", "label", "jump", "jump_if",
-                      "choice", "style", "audio_bg", "audio_fx", "audio_loop", "end"]
+                      "choice", "style", "audio_music", "audio_sfx", "audio_ambience", "end"]
 
 var errors      = []
 var warnings    = []
