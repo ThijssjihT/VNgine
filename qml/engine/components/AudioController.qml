@@ -63,13 +63,16 @@ Item {
 
     function handleAudioLoopAction(action) {
         switch (action.action) {
-            case "start":
+            case "play":
                 playLoopFx(action.id, action.file, action.volume, action.fadeTime)
+                break
+            case "set_volume":
+                setLoopFxVolume(action.id, action.volume, action.fadeTime)
                 break
             case "stop":
                 stopLoopFx(action.id, action.fadeTime)
                 break
-            case "stopAll":
+            case "stop_all":
                 stopAllLoopFx(action.fadeTime)
                 break
             default:
@@ -131,6 +134,20 @@ Item {
         slot.volume     = 0
         slot.play()
         fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, multiPlier), fadeTime, false)
+    }
+
+    function setLoopFxVolume(id, volume, fadeTime) {
+        if (volume === undefined) {
+            console.warn("audio_ambience: set_volume needs a \"volume\"")
+            return
+        }
+        var slot = findLoopSlot(id)
+        if (slot === null || slot.fader.stopOnFinish) { // a loop that is fading out should not come back
+            console.warn("audio_ambience: set_volume: nothing is playing with id " + id)
+            return
+        }
+        slot.baseVolume = volume
+        fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, volume), fadeTime, false)
     }
 
     function stopLoopFx(id, fadeTime) {
@@ -258,7 +275,7 @@ Item {
 
     function doSetMusic(tracks, loop, fadeTime, volume, startIndex) {
         if (tracks === undefined || tracks.length === 0) {
-            console.warn("setMusic: needs a non-empty \"tracks\" list")
+            console.warn("audio_music: play needs a non-empty \"tracks\" list")
             return
         }
 
@@ -315,10 +332,10 @@ Item {
 
     function handleAudioBgAction(action) {
         switch (action.action) {
-            case "setMusic":
+            case "play":
                 doSetMusic(action.tracks, action.loop, action.fadeTime, action.volume)
                 break
-            case "setVolume":
+            case "set_volume":
                 doSetMusicVolume(action.volume, action.fadeTime)
                 break
             case "stop":
