@@ -127,7 +127,7 @@ Page {
             //AI generated
             SectionHeader {
                 text:       qsTr("Game specific settings")
-                visible:    Components.Settings.get("numToggles") + Components.Settings.get("numDropdowns") + Components.Settings.get("numSliders") + Components.Settings.get("numTextfields") > 0
+                visible:    Components.Settings.get("numToggles") + Components.Settings.get("numDropdowns") + Components.Settings.get("numSliders") + Components.Settings.get("numTextFields") > 0
             }
 
             // ---- Toggles ----
@@ -177,7 +177,7 @@ Page {
                     label:          Components.Settings.get("slider_" + sliderKey + "_label")
                     minimumValue:   Components.Settings.get("slider_" + sliderKey + "_min")
                     maximumValue:   Components.Settings.get("slider_" + sliderKey + "_max")
-                    stepSize:       Components.Settings.get("slider_" + sliderKey + "_stepsize")
+                    stepSize:       Components.Settings.get("slider_" + sliderKey + "_step_size")
                     value:          Components.Settings.get("slider_" + sliderKey + "_value")
                     valueText:      value
                     onValueChanged: Components.Settings.set("slider_" + sliderKey + "_value", value)
@@ -186,15 +186,15 @@ Page {
 
             // ---- Text fields ----
             Repeater {
-                model: Components.Settings.get("numTextfields")
+                model: Components.Settings.get("numTextFields")
 
                 TextField {
-                    property string textfieldKey:   Components.Settings.get("textfield_key_" + index + "_key")
+                    property string textFieldKey:   Components.Settings.get("text_field_key_" + index + "_key")
 
                     width:          parent.width
-                    label:          Components.Settings.get("textfield_" + textfieldKey + "_label")
-                    text:           Components.Settings.get("textfield_" + textfieldKey + "_value")
-                    onTextChanged:  Components.Settings.set("textfield_" + textfieldKey + "_value", text)
+                    label:          Components.Settings.get("text_field_" + textFieldKey + "_label")
+                    text:           Components.Settings.get("text_field_" + textFieldKey + "_value")
+                    onTextChanged:  Components.Settings.set("text_field_" + textFieldKey + "_value", text)
                 }
             }
             //End AI generated content

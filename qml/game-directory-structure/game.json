@@ -2,10 +2,8 @@
     "format": 1,
 
     "title": "My game",
-    "version": "0.1.0",
-    "default_language": "en",
     "entry_scene": "scene_0001",
-    "save_display_variable": "chapter_title",
+    "save_label_variable": "chapter_title",
     "variables": {
         "chapter_title": {
             "type": "string",

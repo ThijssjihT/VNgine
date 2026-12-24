@@ -137,8 +137,6 @@ qml/game/
 {
     "format": 1,
     "title": "My Story",
-    "version": "1.0.0",
-    "default_language": "en",
     "entry_scene": "scene_0000",
     "audio_channels": {
         "music":      { "label": "Music", "default": 60 },
@@ -174,6 +172,13 @@ qml/game/
         { "cmd": "jump", "scene": "scene_0001" }
     ]
 }
+```
+
+### Comments
+JSON has no comments, so VNgine reserves the key `comment` for you. You can use it in any object, in every file, with a text or a list of texts. The engine will never read it.
+
+```json
+{ "cmd": "jump", "scene": "scene_0002", "comment": "Alice stays behind" }
 ```
 
 ### Example textbox styling with parenting: textbox_thijs.json

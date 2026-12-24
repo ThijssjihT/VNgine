@@ -110,22 +110,22 @@ QtObject {
                 _settings["slider_" + slider + "_label"]    = manifest.sliders[slider].label
                 _settings["slider_" + slider + "_min"]      = manifest.sliders[slider].min
                 _settings["slider_" + slider + "_max"]      = manifest.sliders[slider].max
-                _settings["slider_" + slider + "_stepsize"] = manifest.sliders[slider].stepsize
+                _settings["slider_" + slider + "_step_size"] = manifest.sliders[slider].step_size
                 _settings["slider_" + slider + "_value"]    = manifest.sliders[slider].default
                 _keyIndex[slider] = "slider_" + slider + "_value"
             })
         }
 
         // load optional and variable text fields
-        _settings["numTextfields"] = 0
+        _settings["numTextFields"] = 0
         if (manifest.textfields) {
-            var textfields = Object.keys(manifest.textfields)
-            _settings["numTextfields"] = textfields.length
-            textfields.forEach(function(textfield, index) {
-                _settings["textfield_key_" + index + "_key"]    = textfield
-                _settings["textfield_" + textfield + "_label"]  = manifest.textfields[textfield].label
-                _settings["textfield_" + textfield + "_value"]  = manifest.textfields[textfield].default
-                _keyIndex[textfield] = "textfield_" + textfield + "_value"
+            var textFields = Object.keys(manifest.textFields)
+            _settings["numTextFields"] = textFields.length
+            textFields.forEach(function(textField, index) {
+                _settings["text_field_key_" + index + "_key"]    = textField
+                _settings["text_field_" + textField + "_label"]  = manifest.textFields[textField].label
+                _settings["text_field_" + textField + "_value"]  = manifest.textFields[textField].default
+                _keyIndex[textfield] = "text_field_" + textField + "_value"
             })
         }
     }

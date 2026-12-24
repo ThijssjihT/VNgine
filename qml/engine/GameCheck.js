@@ -45,10 +45,10 @@ function collectNames() {
     addNames(manifest.toggles,      "toggle")
     addNames(manifest.dropdowns,    "dropdown")
     addNames(manifest.sliders,      "slider")
-    addNames(manifest.textfields,   "text field")
+    addNames(manifest.text_fields,  "text field")
 
     // The engine creates this variable itself if it is not in game.json
-    var saveName = manifest.save_display_variable
+    var saveName = manifest.save_label_variable
     if (saveName && !names.hasOwnProperty(saveName)) names[saveName] = "variable"
 }
 
