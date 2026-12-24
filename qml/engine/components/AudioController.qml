@@ -348,7 +348,7 @@ Item {
                 doResume()
                 break
             default:
-                console.warn("audio_bg action not implemented: " + action.action)
+                console.warn("audio_music action not implemented: " + action.action)
         }
     }
 
