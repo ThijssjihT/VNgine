@@ -36,9 +36,9 @@ Page {
             ComboBox {
                 readonly property var   speeds: ["slow", "fast", "instant"]
 
-                label:                  qsTr("Text scroll speed")
-                currentIndex:           speeds.indexOf(Components.Settings.get("scrollSpeed"))
-                onCurrentIndexChanged:  Components.Settings.set("scrollSpeed", speeds[currentIndex])
+                label:                  qsTr("Text speed")
+                currentIndex:           speeds.indexOf(Components.Settings.get("textSpeed"))
+                onCurrentIndexChanged:  Components.Settings.set("textSpeed", speeds[currentIndex])
                 menu: ContextMenu {
                     MenuItem { text: qsTr("Slow") }
                     MenuItem { text: qsTr("Fast") }
@@ -177,7 +177,7 @@ Page {
                     label:          Components.Settings.get("slider_" + sliderKey + "_label")
                     minimumValue:   Components.Settings.get("slider_" + sliderKey + "_min")
                     maximumValue:   Components.Settings.get("slider_" + sliderKey + "_max")
-                    stepSize:       Components.Settings.get("slider_" + sliderKey + "_step_size")
+                    stepSize:       Components.Settings.get("slider_" + sliderKey + "_stepSize")
                     value:          Components.Settings.get("slider_" + sliderKey + "_value")
                     valueText:      value
                     onValueChanged: Components.Settings.set("slider_" + sliderKey + "_value", value)
@@ -189,12 +189,12 @@ Page {
                 model: Components.Settings.get("numTextFields")
 
                 TextField {
-                    property string textFieldKey:   Components.Settings.get("text_field_key_" + index + "_key")
+                    property string textFieldKey:   Components.Settings.get("textField_key_" + index + "_key")
 
                     width:          parent.width
-                    label:          Components.Settings.get("text_field_" + textFieldKey + "_label")
-                    text:           Components.Settings.get("text_field_" + textFieldKey + "_value")
-                    onTextChanged:  Components.Settings.set("text_field_" + textFieldKey + "_value", text)
+                    label:          Components.Settings.get("textField_" + textFieldKey + "_label")
+                    text:           Components.Settings.get("textField_" + textFieldKey + "_value")
+                    onTextChanged:  Components.Settings.set("textField_" + textFieldKey + "_value", text)
                 }
             }
             //End AI generated content

@@ -29,7 +29,7 @@ Page {
     Connections {
         target: Components.Settings
         onSettingChanged: {
-            if (key === "scrollSpeed") typewriter.speed = value
+            if (key === "textSpeed") typewriter.speed = value
         }
     }
 
@@ -197,7 +197,7 @@ Page {
         activeStyleIds      = { textbox: Engine.defaultStyles.textbox,
                                 choice: Engine.defaultStyles.choice,
                                 hud: Engine.defaultStyles.hud }
-        typewriter.speed    = Components.Settings.get("scrollSpeed")
+        typewriter.speed    = Components.Settings.get("textSpeed")
         Components.AudioController.stopAll(Constants.defaultAudioFadeTimes.sessionReset)
     }
 

@@ -22,12 +22,12 @@ var audioChannels = [
 ]
 
 var textSettings = {
-    scrollSpeed:        "fast",
+    textSpeed:        "fast",
     autoAdvance:        false,
     autoAdvanceDelay:   3.0
 }
 
-var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, indexed by scrollSpeed: 0 slow, 1 fast, 2 instant
+var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, indexed by textSpeed: 0 slow, 1 fast, 2 instant
 
 var defaultAudioFadeTimes = {
     musicCrossfade:     800,
