@@ -125,7 +125,7 @@ Page {
             sprites:        sprites,
             dialogue:       { speaker: speakerName, text: typewriter.fullText },
             activeStyleIds: activeStyleIds,
-            sound:          Components.AudioController.toBlob()
+            audio:          Components.AudioController.toBlob()
         }
     }
 
@@ -141,7 +141,7 @@ Page {
             speakerName   = screenBlob.dialogue.speaker
             typewriter.setImmediate(screenBlob.dialogue.text)
         }
-        Components.AudioController.restoreFrom(screenBlob.sound)
+        Components.AudioController.restoreFrom(screenBlob.audio)
     }
 
     // Needed by UnsavedProgressDialog
@@ -198,7 +198,7 @@ Page {
                                 choice: Engine.defaultStyles.choice,
                                 hud: Engine.defaultStyles.hud }
         typewriter.speed    = Components.Settings.get("textSpeed")
-        Components.AudioController.stopAll(Constants.defaultAudioFadeTimes.sessionReset)
+        Components.AudioController.stopAll(Constants.defaultAudioFadeDurations.sessionReset)
     }
 
     onStatusChanged: {
@@ -326,7 +326,7 @@ Page {
             break
 
         case "audio_music":
-            Components.AudioController.handleAudioBgAction(command)
+            Components.AudioController.handleAudioMusicAction(command)
             processNext()
             break
 
@@ -336,7 +336,7 @@ Page {
             break
 
         case "audio_ambience":
-            Components.AudioController.handleAudioLoopAction(command)
+            Components.AudioController.handleAudioAmbienceAction(command)
             processNext()
             break
 
@@ -359,7 +359,7 @@ Page {
 
     function returnToTitle() {
         playable = false
-        Components.AudioController.stopAll(Constants.defaultAudioFadeTimes.storyEnds)
+        Components.AudioController.stopAll(Constants.defaultAudioFadeDurations.storyEnds)
         if (pageStack.currentPage === gameScreen) pageStack.push(Qt.resolvedUrl("../pages/TitlePage.qml"), {gameScreen: gameScreen, hasPreloadedSave: false}, PageStackAction.Immediate)
     }
 

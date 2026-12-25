@@ -13,16 +13,16 @@ Item {
     property bool   musicLoop:      true
     property real   musicVolume:    1.0
     readonly property string    musicChannel:           "music"
-    readonly property string    gamefxChannel:          "sfx"
-    readonly property string    loopingfxChannel:       "ambience"
-    readonly property string    textfxChannel:          "text_sfx"
+    readonly property string    sfxChannel:          "sfx"
+    readonly property string    ambienceChannel:       "ambience"
+    readonly property string    textSfxChannel:          "text_sfx"
     readonly property string    voiceChannel:           "voice"
 
     Connections {
         target:  Settings
         onSettingChanged: {
             if (key === "audio_" + musicChannel + "_value") applyMusicVolume()
-            if (key === "audio_" + loopingfxChannel + "_value") applyLoopingFXVolume()
+            if (key === "audio_" + ambienceChannel + "_value") applyAmbienceVolume()
         }
     }
 
@@ -34,11 +34,11 @@ Item {
     property var sfxPool: [sfx0, sfx1, sfx2, sfx3]
 
     //Four slots for looping effects. Add more if needed
-    LoopFXSlot { id: lfx0 }
-    LoopFXSlot { id: lfx1 }
-    LoopFXSlot { id: lfx2 }
-    LoopFXSlot { id: lfx3 }
-    property var loopPool: [lfx0, lfx1, lfx2, lfx3] //palindrome
+    AmbienceSlot { id: ambience0 }
+    AmbienceSlot { id: ambience1 }
+    AmbienceSlot { id: ambience2 }
+    AmbienceSlot { id: ambience3 }
+    property var ambiencePool: [ambience0, ambience1, ambience2, ambience3] //palindrome
 
     function playSfx(file, volume) {
         if (file === undefined) {
@@ -49,7 +49,7 @@ Item {
             var slot = sfxPool[i]
             if (!slot.busy) {
                 slot.busy   = true
-                slot.volume = effectiveVolume(gamefxChannel, volume)
+                slot.volume = effectiveVolume(sfxChannel, volume)
                 slot.source = Engine.assetPath("audio/" + file)
                 slot.play()
                 return
@@ -61,19 +61,19 @@ Item {
         console.warn("You may add extra slots by modifying AudioController.qml")
     }
 
-    function handleAudioLoopAction(action) {
+    function handleAudioAmbienceAction(action) {
         switch (action.action) {
             case "play":
-                playLoopFx(action.id, action.file, action.volume, action.fade_duration)
+                playAmbience(action.id, action.file, action.volume, action.fade_duration)
                 break
             case "set_volume":
-                setLoopFxVolume(action.id, action.volume, action.fade_duration)
+                setAmbienceVolume(action.id, action.volume, action.fade_duration)
                 break
             case "stop":
-                stopLoopFx(action.id, action.fade_duration)
+                stopAmbience(action.id, action.fade_duration)
                 break
             case "stop_all":
-                stopAllLoopFx(action.fade_duration)
+                stopAllAmbience(action.fade_duration)
                 break
             default:
                 console.warn("audio_ambience: unknown action \"" + action.action + "\"")
@@ -81,26 +81,26 @@ Item {
         }
     }
 
-    function findLoopSlot(id) {
-        for (var i = 0; i < loopPool.length; i++) {
-            if (loopPool[i].busy && loopPool[i].loopId === id) return loopPool[i]
+    function findAmbienceSlot(id) {
+        for (var i = 0; i < ambiencePool.length; i++) {
+            if (ambiencePool[i].busy && ambiencePool[i].ambienceId === id) return ambiencePool[i]
         }
         return null
     }
 
-    function findFreeLoopSlot() {
-        for (var i = 0; i < loopPool.length; i++) {
-            if (!loopPool[i].busy) return loopPool[i]
+    function findFreeAmbienceSlot() {
+        for (var i = 0; i < ambiencePool.length; i++) {
+            if (!ambiencePool[i].busy) return ambiencePool[i]
         }
         // no free slot is found, let's reuse one that is fading out
-        for (var j = 0; j < loopPool.length; j++) {
-            if (loopPool[j].fader.stopOnFinish) return loopPool[j]
+        for (var j = 0; j < ambiencePool.length; j++) {
+            if (ambiencePool[j].fader.stopOnFinish) return ambiencePool[j]
         }
 
         return null //there are no free slots in the pool :(
     }
 
-    function playLoopFx(id, file, volume, fadeTime) {
+    function playAmbience(id, file, volume, fadeDuration) {
         if (file === undefined) {
             console.warn("audio_ambience: missing \"file\"")
             return
@@ -110,73 +110,73 @@ Item {
             return
         }
         var multiPlier  = (volume !== undefined) ? volume : 1.0
-        var slot        = findLoopSlot(id)
+        var slot        = findAmbienceSlot(id)
 
         if (slot !== null && slot.file === file) { //Loop is already running, adjust the volume
             slot.baseVolume = multiPlier
-            fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, multiPlier), fadeTime, false)
+            fadeVolume(slot.fader, effectiveVolume(ambienceChannel, multiPlier), fadeDuration, false)
             console.log("Loop is already running. Adjusting volume if necessary.")
             return
         }
 
-        if (slot === null) slot = findFreeLoopSlot()
+        if (slot === null) slot = findFreeAmbienceSlot()
         if (slot === null) {
-            console.warn("audio_ambience: all " + loopPool.length + " slots busy, skipping " + file)
+            console.warn("audio_ambience: all " + ambiencePool.length + " slots busy, skipping " + file)
             console.warn("You may add extra slots by modifying AudioController.qml")
             return
         }
 
-        slot.loopId     = id
+        slot.ambienceId     = id
         slot.file       = file
         slot.baseVolume = multiPlier
         slot.source     = Engine.assetPath("audio/" + file)
         slot.busy       = true
         slot.volume     = 0
         slot.play()
-        fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, multiPlier), fadeTime, false)
+        fadeVolume(slot.fader, effectiveVolume(ambienceChannel, multiPlier), fadeDuration, false)
     }
 
-    function setLoopFxVolume(id, volume, fadeTime) {
+    function setAmbienceVolume(id, volume, fadeDuration) {
         if (volume === undefined) {
             console.warn("audio_ambience: set_volume needs a \"volume\"")
             return
         }
-        var slot = findLoopSlot(id)
+        var slot = findAmbienceSlot(id)
         if (slot === null || slot.fader.stopOnFinish) { // a loop that is fading out should not come back
             console.warn("audio_ambience: set_volume: nothing is playing with id " + id)
             return
         }
         slot.baseVolume = volume
-        fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, volume), fadeTime, false)
+        fadeVolume(slot.fader, effectiveVolume(ambienceChannel, volume), fadeDuration, false)
     }
 
-    function stopLoopFx(id, fadeTime) {
-        var slot = findLoopSlot(id)
+    function stopAmbience(id, fadeDuration) {
+        var slot = findAmbienceSlot(id)
         if (slot === null ) {
             console.warn("stopping loop not possible: no active loop with id " + id)
             return
         }
-        fadeVolume(slot.fader, 0, fadeTime, true)
+        fadeVolume(slot.fader, 0, fadeDuration, true)
         return
     }
 
-    function stopAllLoopFx(fadeTime) {
-        loopPool.forEach(function(slot) {
-            if (slot.busy) fadeVolume(slot.fader, 0, fadeTime, true)
+    function stopAllAmbience(fadeDuration) {
+        ambiencePool.forEach(function(slot) {
+            if (slot.busy) fadeVolume(slot.fader, 0, fadeDuration, true)
         })
     }
 
-    function applyLoopingFXVolume() {
-        loopPool.forEach(function(slot) {
+    function applyAmbienceVolume() {
+        ambiencePool.forEach(function(slot) {
             if (slot.busy && !slot.fader.stopOnFinish) {
-                fadeVolume(slot.fader, effectiveVolume(loopingfxChannel, slot.baseVolume), Constants.defaultAudioFadeTimes.volumeSlider, false)
+                fadeVolume(slot.fader, effectiveVolume(ambienceChannel, slot.baseVolume), Constants.defaultAudioFadeDurations.volumeSlider, false)
             }
         })
     }
 
-    function stopAll(fadeTime) {
-        stopAllLoopFx(fadeTime)
-        doStop(fadeTime)
+    function stopAll(fadeDuration) {
+        stopAllAmbience(fadeDuration)
+        doStop(fadeDuration)
      }
 
     //Need 2 background music items for crossfading and other animations
@@ -233,7 +233,7 @@ Item {
     function applyMusicVolume() {
         if (musicQueue.length === 0) return
         var animation = bgTrackAActive ? fadeVolumeA : fadeVolumeB
-        fadeVolume(animation, effectiveVolume(musicChannel, musicVolume), Constants.defaultAudioFadeTimes.volumeSlider, false)
+        fadeVolume(animation, effectiveVolume(musicChannel, musicVolume), Constants.defaultAudioFadeDurations.volumeSlider, false)
     }
 
     function effectiveVolume(channelKey, multiplier) {
@@ -249,7 +249,7 @@ Item {
 
         //Set up the animation
         animation.stopOnFinish  = !!stopOnFinish
-        animation.duration      = (duration !== undefined) ? duration : Constants.defaultAudioFadeTimes.musicFade
+        animation.duration      = (duration !== undefined) ? duration : Constants.defaultAudioFadeDurations.musicFade
         animation.to            = endVolume
         animation.start()
     }
@@ -273,7 +273,7 @@ Item {
         playQueueTrack(element, next)
     }
 
-    function doSetMusic(tracks, loop, fadeTime, volume, startIndex) {
+    function doSetMusic(tracks, loop, fadeDuration, volume, startIndex) {
         if (tracks === undefined || tracks.length === 0) {
             console.warn("audio_music: play needs a non-empty \"tracks\" list")
             return
@@ -281,7 +281,7 @@ Item {
 
         if (isPlayingMusic(tracks, loop)) { //Don't restart music that is already playing
             doResume()
-            doSetMusicVolume((volume !== undefined) ? volume : 1.0, fadeTime)
+            doSetMusicVolume((volume !== undefined) ? volume : 1.0, fadeDuration)
             return
         }
 
@@ -290,7 +290,7 @@ Item {
         musicLoop   = (loop !== false)
         musicVolume = (volume !== undefined) ? volume : 1.0
 
-        var duration = (fadeTime !== undefined ? fadeTime : Constants.defaultAudioFadeTimes.musicCrossfade)
+        var duration = (fadeDuration !== undefined ? fadeDuration : Constants.defaultAudioFadeDurations.musicCrossfade)
         var fadeOut  = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         var fadeIn   = bgTrackAActive ? fadeVolumeB : fadeVolumeA
         var incoming = bgTrackAActive ? bgMusic_b : bgMusic_a
@@ -308,20 +308,20 @@ Item {
         return JSON.stringify(musicQueue) === JSON.stringify(tracks)
     }
 
-    function doSetMusicVolume(multiplier, fadeTime) {
+    function doSetMusicVolume(multiplier, fadeDuration) {
         if (multiplier === undefined) {
             console.warn("audio_music: set_volume needs a \"volume\"")
             return
         }
         var fadeAnimationSelect = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         musicVolume = multiplier
-        fadeVolume(fadeAnimationSelect, effectiveVolume(musicChannel, multiplier), fadeTime, false)
+        fadeVolume(fadeAnimationSelect, effectiveVolume(musicChannel, multiplier), fadeDuration, false)
     }
 
-    function doStop(fadeTime) {
+    function doStop(fadeDuration) {
         var fadeOut = bgTrackAActive ? fadeVolumeA : fadeVolumeB
         musicQueue = []
-        fadeVolume(fadeOut, 0, fadeTime, true)
+        fadeVolume(fadeOut, 0, fadeDuration, true)
     }
 
     function doPause() {
@@ -334,7 +334,7 @@ Item {
         active.play()
     }
 
-    function handleAudioBgAction(action) {
+    function handleAudioMusicAction(action) {
         switch (action.action) {
             case "play":
                 doSetMusic(action.tracks, action.loop, action.fade_duration, action.volume)
@@ -357,15 +357,15 @@ Item {
     }
 
     function toBlob() {
-        var loops = []
-        for (var i = 0; i < loopPool.length; i++) {
-            var s = loopPool[i]
-            if (s.busy && !s.fader.stopOnFinish) loops.push({ id: s.loopId, file: s.file, volume: s.baseVolume})
+        var ambience = []
+        for (var i = 0; i < ambiencePool.length; i++) {
+            var s = ambiencePool[i]
+            if (s.busy && !s.fader.stopOnFinish) ambience.push({ id: s.ambienceId, file: s.file, volume: s.baseVolume})
         }
         var music = (musicQueue.length === 0) ? null : { tracks: musicQueue, index: musicIndex, loop: musicLoop, volume: musicVolume }
         return {
             music: music,
-            loops: loops
+            ambience: ambience
         }
     }
 
@@ -373,10 +373,10 @@ Item {
         if (!blob) return
         if (blob.music) {
             var m = blob.music
-            doSetMusic(m.tracks, m.loop, Constants.defaultAudioFadeTimes.sessionReset, m.volume, m.index)
+            doSetMusic(m.tracks, m.loop, Constants.defaultAudioFadeDurations.sessionReset, m.volume, m.index)
         }
-        (blob.loops || []).forEach(function (l) {
-            playLoopFx(l.id, l.file, l.volume, Constants.defaultAudioFadeTimes.sessionReset)
+        (blob.ambience || []).forEach(function (l) {
+            playAmbience(l.id, l.file, l.volume, Constants.defaultAudioFadeDurations.sessionReset)
         } )
     }
 }

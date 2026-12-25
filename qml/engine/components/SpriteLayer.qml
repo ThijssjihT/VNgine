@@ -14,7 +14,7 @@ Item {
         delegate: Item {
             id: sprite
 
-            property var spriteState: Engine.beginSpritePipeline(model.spriteSource)
+            property var spriteState: Engine.beginSpritePipeline(model.spriteFile)
 
             height:     spriteLayer.height * 0.9
             width:      assetRepeater.count > 0 ? assetRepeater.itemAt(0).width : 0
@@ -77,7 +77,7 @@ Item {
     function show(sId, src, pos) {
         for (var i = 0; i < spriteModel.count; i++) {
             if (spriteModel.get(i).spriteId === sId) {
-                if (src !== undefined) spriteModel.setProperty(i, "spriteSource", src)
+                if (src !== undefined) spriteModel.setProperty(i, "spriteFile", src)
                 if (pos !== undefined) spriteModel.setProperty(i, "position", pos)
                 /*
                   We can't set a x and y position here, because it will need to reference
@@ -94,7 +94,7 @@ Item {
             console.warn("Position not set for sprite \"" + sId + "\" \"" + src + "\"")
             console.warn("Default to center position for sprite \"" + sId + "\"")
         }
-        spriteModel.append({ "spriteId": sId, "spriteSource": src, "position": pos })
+        spriteModel.append({ "spriteId": sId, "spriteFile": src, "position": pos })
     }
 
     function remove(sId) {
@@ -123,8 +123,8 @@ Item {
         for (var i=0; i < spriteModel.count; i++) {
             var s = spriteModel.get(i)
             list.push({
-                spriteId:       s.spriteId,
-                spriteSource:   s.spriteSource,
+                id:             s.spriteId,
+                file:           s.spriteFile,
                 position:       s.position})
         }
         return list
@@ -133,7 +133,7 @@ Item {
     function restoreFrom(list) {
         for (var i = 0; i < list.length; i++) {
             var s = list[i]
-            show(s.spriteId, s.spriteSource, s.position)
+            show(s.id, s.file, s.position)
         }
     }
 }

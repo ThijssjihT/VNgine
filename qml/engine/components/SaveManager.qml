@@ -84,7 +84,7 @@ QtObject {
         _db.transaction(function(tx) {
             tx.executeSql(
                         "INSERT OR REPLACE INTO saves " +
-                        "(slot, format, scene_id, cmd_index, anchor_label, anchor_offset,variables, screen, label, screenshot, saved_at) " +
+                        "(slot, format, sceneId, cmdIndex, anchorLabel, anchorOffset,variables, screen, label, screenshot, savedAt) " +
                         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         [_pending.slot, Constants.saveFormat, _pending.sceneId, _pending.cmdIndex, _pending.anchor.label, _pending.anchor.offset, JSON.stringify(_pending.variables), JSON.stringify(_pending.screen), _pending.presetLabel, screenshotPath, Math.floor(Date.now() / 1000) ])
         })
@@ -124,7 +124,7 @@ QtObject {
 
         _db.transaction(function(tx) {
             var rawdata = tx.executeSql(
-                        "SELECT scene_id, cmd_index, anchor_label, anchor_offset, variables, screen, label, screenshot, saved_at " +
+                        "SELECT sceneId, cmdIndex, anchorLabel, anchorOffset, variables, screen, label, screenshot, savedAt " +
                         "FROM saves WHERE slot = ?",
                         [slot])
             if (rawdata.rows.length === 0) return
@@ -133,14 +133,14 @@ QtObject {
 
             result = {
                 slot:           slot,
-                sceneId:        row.scene_id,
-                cmdIndex:       row.cmd_index,
-                anchor:         { label: row.anchor_label, offset: row.anchor_offset },
+                sceneId:        row.sceneId,
+                cmdIndex:       row.cmdIndex,
+                anchor:         { label: row.anchorLabel, offset: row.anchorOffset },
                 variables:      JSON.parse(row.variables),
                 screen:         JSON.parse(row.screen),
                 label:          row.label,
                 screenshot:     row.screenshot,
-                savedAt:        row.saved_at
+                savedAt:        row.savedAt
             }
         })
 
@@ -157,7 +157,7 @@ QtObject {
 
         _db.transaction(function(tx) {
             var rawdata = tx.executeSql(
-                "SELECT slot, label, screenshot, saved_at " +
+                "SELECT slot, label, screenshot, savedAt " +
                 "FROM saves ORDER BY slot DESC")
 
             if (rawdata.rows.length > 0) maxSlot = rawdata.rows.item(0).slot
@@ -168,7 +168,7 @@ QtObject {
                     slot:       row.slot,
                     label:      row.label,
                     screenshot: row.screenshot,
-                    savedAt:    row.saved_at
+                    savedAt:    row.savedAt
                 })
             }
         })
@@ -198,8 +198,8 @@ QtObject {
 
         _db.transaction(function(tx) {
             var rawdata = tx.executeSql(
-                "SELECT scene_id, cmd_index, anchor_label, anchor_offset, variables, screen, label, screenshot, saved_at, slot " +
-                "FROM saves ORDER BY saved_at DESC LIMIT 1")
+                "SELECT sceneId, cmdIndex, anchorLabel, anchorOffset, variables, screen, label, screenshot, savedAt, slot " +
+                "FROM saves ORDER BY savedAt DESC LIMIT 1")
 
             if (rawdata.rows.length === 0) return
 
@@ -207,14 +207,14 @@ QtObject {
 
             result = {
                 slot:       row.slot,
-                sceneId:    row.scene_id,
-                cmdIndex:   row.cmd_index,
-                anchor:     { label: row.anchor_label, offset: row.anchor_offset },
+                sceneId:    row.sceneId,
+                cmdIndex:   row.cmdIndex,
+                anchor:     { label: row.anchorLabel, offset: row.anchorOffset },
                 variables:  JSON.parse(row.variables),
                 screen:     JSON.parse(row.screen),
                 label:      row.label,
                 screenshot: row.screenshot,
-                savedAt:    row.saved_at
+                savedAt:    row.savedAt
             }
         })
 
@@ -248,15 +248,15 @@ QtObject {
                 "CREATE TABLE IF NOT EXISTS saves (" +
                 "  slot             INTEGER PRIMARY KEY, " +
                 "  format           INTEGER NOT NULL, " +
-                "  scene_id         TEXT    NOT NULL, " +
-                "  anchor_label     TEXT, " +
-                "  anchor_offset    INTEGER NOT NULL, " +
-                "  cmd_index        INTEGER NOT NULL, " +
+                "  sceneId         TEXT    NOT NULL, " +
+                "  anchorLabel     TEXT, " +
+                "  anchorOffset    INTEGER NOT NULL, " +
+                "  cmdIndex        INTEGER NOT NULL, " +
                 "  variables        TEXT    NOT NULL, " +
                 "  screen           TEXT, " +
                 "  label            TEXT, " +
                 "  screenshot       TEXT, " +
-                "  saved_at         INTEGER NOT NULL)")
+                "  savedAt         INTEGER NOT NULL)")
             tx.executeSql("CREATE TABLE IF NOT EXISTS flags (key TEXT PRIMARY KEY, value TEXT)")
         })
         ready = true

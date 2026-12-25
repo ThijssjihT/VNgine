@@ -18,7 +18,7 @@ QtObject {
         _db = LocalStorage.openDatabaseSync(
                     Constants.dbName, Constants.dbVersion,
                     Constants.dbDescription, Constants.dbSize)
-        _db.transaction(function(tx) {tx.executeSql("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT, type TEXT)")})
+        _db.transaction(function(tx) {tx.executeSql("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)")})
         _applyManifest(Engine.manifest)
         _loadFromDatabase()
     }
@@ -35,7 +35,7 @@ QtObject {
     function set(key, value) {
         if (_settings[key] === value) return
         _settings[key] = value
-        _db.transaction(function(tx) { tx.executeSql("INSERT OR REPLACE INTO settings (key, value, type) VALUES (?, ?, ?)", [key, JSON.stringify(value), typeof value])})
+        _db.transaction(function(tx) { tx.executeSql("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", [key, JSON.stringify(value)])})
         settingChanged(key, value)
     }
 
@@ -132,7 +132,7 @@ QtObject {
 
     function _loadFromDatabase() {
         _db.transaction(function(tx) {
-            var result = tx.executeSql("SELECT key, value, type FROM settings")
+            var result = tx.executeSql("SELECT key, value FROM settings")
             for (var i = 0; i < result.rows.length; i++) {
                 var row = result.rows.item(i)
                 if (_settings.hasOwnProperty(row.key)) {

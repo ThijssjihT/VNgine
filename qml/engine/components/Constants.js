@@ -29,7 +29,7 @@ var textSettings = {
 
 var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, indexed by textSpeed: 0 slow, 1 fast, 2 instant
 
-var defaultAudioFadeTimes = {
+var defaultAudioFadeDurations = {
     musicCrossfade:     800,
     musicFade:          800,
     volumeSlider:       100,

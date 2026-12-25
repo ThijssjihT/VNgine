@@ -3,7 +3,7 @@ import QtMultimedia 5.0
 
 Item {
     property bool   busy:       false
-    property string loopId:     ""
+    property string ambienceId:     ""
     property string file:       ""
     property real   baseVolume: 1.0
 
