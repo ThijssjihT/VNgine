@@ -12,8 +12,52 @@
   warnings: possibly wrong. Only shown in the console.
 */
 
-var KNOWN_COMMANDS = ["say", "bg", "sprite", "sprite_remove", "set", "label", "jump", "jump_if",
-                      "choice", "style", "audio_music", "audio_sfx", "audio_ambience", "end"]
+// Every command, and the keys it can have. "cmd" and "comment" are always allowed.
+// Add new commands and keys here, or the check will warn about them.
+var COMMAND_KEYS = {
+    say:            ["speaker", "text", "text_key"],
+    bg:             ["file", "transition"],     // transition is planned, it does nothing yet
+    sprite:         ["id", "file", "position"],
+    sprite_remove:  ["id", "transition"],       // transition is planned, it does nothing yet
+    set:            ["var", "op", "value", "from"],
+    label:          ["label"],
+    jump:           ["scene", "label"],
+    jump_if:        ["condition", "scene", "label"],
+    choice:         ["options"],
+    style:          ["category", "style"],
+    audio_music:    ["action", "tracks", "loop", "volume", "fade_duration"],
+    audio_sfx:      ["file", "volume"],
+    audio_ambience: ["action", "id", "file", "volume", "fade_duration"],
+    end:            []
+}
+
+var ACTIONS = {
+    audio_music:    ["play", "set_volume", "stop", "pause", "resume"],
+    audio_ambience: ["play", "set_volume", "stop", "stop_all"]
+}
+
+// "comment" is reserved for the author: at the top level of a file, and in every command
+var SCENE_KEYS      = ["id", "commands", "comment"]
+var OPTION_KEYS     = ["text", "text_key", "condition", "effects", "scene", "label"]
+var FROM_KEYS       = ["var", "setting"]
+var CONDITION_KEYS  = ["var", "setting", "op", "value"]
+
+var SET_OPS         = ["set", "add", "sub", "mul"]
+var CONDITION_OPS   = ["==", "!=", "<", "<=", ">", ">="]
+
+var GAME_KEYS = ["comment", "format", "title", "tagline", "credits", "entry_scene", "save_label_variable", "default_styles",
+                 "audio_channels", "languages", "toggles", "dropdowns", "sliders", "text_fields", "variables"]
+
+// The parts of game.json where the author picks the names, and the keys that can be used for each name
+var GAME_SECTION_KEYS = {
+    audio_channels: ["label", "default", "hidden"],
+    languages:      ["label", "options", "default"],
+    toggles:        ["label", "default"],
+    dropdowns:      ["label", "options", "default"],
+    sliders:        ["label", "min", "max", "step_size", "default"],
+    text_fields:    ["label", "default"],
+    variables:      ["type", "default"]
+}
 
 var errors      = []
 var warnings    = []
@@ -27,6 +71,7 @@ function checkGame() {
     scenes      = {}
 
     collectNames()
+    checkGameKeys()
     loadScenes()
     for (var id in scenes) {
         checkCommands(id)
@@ -88,6 +133,7 @@ function loadScenes() {
         if (data.id !== undefined && data.id !== id)
             warnings.push(id + ": the \"id\" in this file is \"" + data.id + "\"")
 
+        checkKeys(data, SCENE_KEYS, id + ": ")
         scenes[id] = { commands: data.commands, labels: collectLabels(id, data.commands) }
         data.commands.forEach(function(command, index) {
             jumpTargets(command).forEach(function(target) {
@@ -111,11 +157,33 @@ function collectLabels(id, commands) {
 //////////////////////////////
 // --- Checking
 
+// A key that the engine doesn't know is ignored, so without a warning a typo would go unnoticed
+function checkKeys(object, known, where) {
+    if (!object || typeof object !== "object") return
+    for (var key in object) {
+        if (known.indexOf(key) === -1)
+            warnings.push(where + "unknown key \"" + key + "\", it will be ignored")
+    }
+}
+
+function checkGameKeys() {
+    var manifest = Engine.manifest
+    checkKeys(manifest, GAME_KEYS, "game.json: ")
+    for (var section in GAME_SECTION_KEYS) {
+        for (var name in (manifest[section] || {}))
+            checkKeys(manifest[section][name], GAME_SECTION_KEYS[section], "game.json, " + section + ", \"" + name + "\": ")
+    }
+}
+
 function checkCommands(id) {
     scenes[id].commands.forEach(function(command, index) {
         var where = place(id, index)
 
-        if (KNOWN_COMMANDS.indexOf(command.cmd) === -1) warnings.push(where + "unknown command, it will be skipped")
+        if (!COMMAND_KEYS.hasOwnProperty(command.cmd)) {
+            warnings.push(where + "unknown command, it will be skipped")
+            return
+        }
+        checkKeys(command, COMMAND_KEYS[command.cmd].concat("cmd", "comment"), where)
 
         jumpTargets(command).forEach(function(target) { checkLabel(id, target, where) })
 
@@ -124,7 +192,7 @@ function checkCommands(id) {
             checkSet(command, where)
             break
         case "jump_if":
-            checkSource(command.condition, where)
+            checkCondition(command.condition, where)
             break
         case "choice":
             if (!Array.isArray(command.options) || command.options.length === 0) {
@@ -132,9 +200,13 @@ function checkCommands(id) {
                 break
             }
             command.options.forEach(function(option) {
+                checkKeys(option, OPTION_KEYS, where)
                 checkText(option.text, where)
-                checkSource(option.condition, where);
-                (option.effects || []).forEach(function(effect) { checkSet(effect, where) })
+                checkCondition(option.condition, where);
+                (option.effects || []).forEach(function(effect) {
+                    checkKeys(effect, COMMAND_KEYS.set, where)
+                    checkSet(effect, where)
+                })
             })
             break
         case "say":
@@ -144,6 +216,13 @@ function checkCommands(id) {
         case "sprite":
             if (command.position !== undefined && !isPosition(command.position))
                 errors.push(where + "unknown position \"" + command.position + "\"")
+            break
+        case "audio_music":
+        case "audio_ambience":
+            if (command.action === undefined)
+                errors.push(where + "has no \"action\"")
+            else if (ACTIONS[command.cmd].indexOf(command.action) === -1)
+                errors.push(where + "unknown action \"" + command.action + "\"")
             break
         }
     })
@@ -159,7 +238,20 @@ function checkLabel(id, target, where) {
 
 function checkSet(set, where) {
     if (!isVariable(set["var"])) errors.push(where + "unknown variable \"" + set["var"] + "\"")
+    checkOp(set.op, SET_OPS, where)
+    checkKeys(set.from, FROM_KEYS, where)
     checkSource(set.from, where)
+}
+
+function checkCondition(condition, where) {
+    if (!condition) return
+    checkOp(condition.op, CONDITION_OPS, where)
+    checkKeys(condition, CONDITION_KEYS, where)
+    checkSource(condition, where)
+}
+
+function checkOp(op, known, where) {
+    if (op !== undefined && known.indexOf(op) === -1) errors.push(where + "unknown op \"" + op + "\"")
 }
 
 // A condition, or the "from" of a set: both point at a variable or at a setting

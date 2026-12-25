@@ -52,7 +52,7 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 - **Many choice options:** the choice menu does not scroll. Options beyond what fits on the screen run off it.
 
 ### Scripting pitfalls
-The engine checks the whole game when it starts. If it finds a mistake, such as an unknown label or variable, the game does not start and shows a list of all mistakes.
+The engine checks the whole game when it starts. If it finds a mistake, such as an unknown label, variable or action, the game does not start and shows a list of all mistakes. A key that the engine doesn't know, such as a typo, only gives a warning in the console.
 - A loop without a `say` or `choice` crashes the game if its `jump_if` never gets it out of the loop.
 - A `choice` whose options all have conditions that evaluate to false is skipped entirely, so the player never sees the menu.
 
@@ -175,10 +175,16 @@ qml/game/
 ```
 
 ### Comments
-JSON has no comments, so VNgine reserves the key `comment` for you. You can use it in any object, in every file, with a text or a list of texts. The engine will never read it.
+JSON has no comments, so VNgine reserves the key `comment` for you, at the top level of every file and in every command. It can hold a text or a list of texts. The engine will never read it.
 
 ```json
-{ "cmd": "jump", "scene": "scene_0002", "comment": "Alice stays behind" }
+{
+    "id": "scene_0000",
+    "comment": "Alice stays behind in this scene",
+    "commands": [
+        { "cmd": "end", "comment": "Replace this with a jump when the next scene is ready" }
+    ]
+}
 ```
 
 ### Example textbox styling with parenting: textbox_thijs.json
