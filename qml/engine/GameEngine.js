@@ -65,7 +65,7 @@ function initVariables() {
     var defs = manifest.variables || {};        //a game with no variables will return an empty object, or else this would error.
     for (var key in defs)
         variables[key] = defs[key]["default"]
-    var saveLabelVariable = manifest.save_display_variable
+    var saveLabelVariable = manifest.save_label_variable
     if(saveLabelVariable && !(saveLabelVariable in variables))
         variables[saveLabelVariable] = "empty"
 }
@@ -124,7 +124,7 @@ function makeStaticSpriteState(imagePath) {
     return normalizeSpriteState({
         layers:     [ { id: "main", z: 0} ],
         assets:     [ { id: "staticSprite", layer: "main", file: imagePath } ],
-        animations: [ { animationId: "static", type: "once", steps: [ { id: "staticSprite" } ] } ]
+        animations: [ { id: "static", type: "once", steps: [ { asset: "staticSprite" } ] } ]
     }, imagePath)
 }
 
@@ -270,23 +270,23 @@ function findAssetIndex(assets, id) {
 function resolveAnimations(rawData, assets, sourceName) {
     /* EXAMPLE:
       Input:
-        { "animationId": "blink", "type": "loop", "steps": [
-            { "id": "eyesOpen",   "duration": 4000, "randomize": 500 },
-            { "id": "eyesClosed", "duration": 150 }
+        { "id": "blink", "type": "loop", "steps": [
+            { "asset": "eyesOpen",   "duration": 4000, "variation": 500 },
+            { "asset": "eyesClosed", "duration": 150 }
         ] },
-        { "animationId": "gasp", "type": "once", "steps": [
-            { "id": "mouthClosed", "duration": 2000 },
-            { "id": "mouthOpen" }
+        { "id": "gasp", "type": "once", "steps": [
+            { "asset": "mouthClosed", "duration": 2000 },
+            { "asset": "mouthOpen" }
         ] }
       Output:
         [
-            { animationId: "blink", type: "loop", steps: [
-                { id: "eyesOpen",   duration: 4000, randomize: 500 },
-                { id: "eyesClosed", duration: 150,  randomize: 0 }
+            { id: "blink", type: "loop", steps: [
+                { asset: "eyesOpen",   duration: 4000, variation: 500 },
+                { asset: "eyesClosed", duration: 150,  variation: 0 }
             ] },
-            { animationId: "gasp", type: "once", steps: [
-                { id: "mouthClosed", duration: 2000, randomize: 0 },
-                { id: "mouthOpen",   duration: 0,    randomize: 0 }
+            { id: "gasp", type: "once", steps: [
+                { asset: "mouthClosed", duration: 2000, variation: 0 },
+                { asset: "mouthOpen",   duration: 0,    variation: 0 }
             ] }
         ]
     */
@@ -313,9 +313,9 @@ function resolveAnimations(rawData, assets, sourceName) {
             console.warn(sourceName + ": animation " + i + " has no valid steps data, should be a non-empty array.")
             return null
         }
-        if(typeof animation.animationId !== "string" || animation.animationId === "") {
-            animation.animationId = "aid" + i
-            console.warn(sourceName + ": No animation ID set. New ID: \"" + animation.animationId + "\"")
+        if(typeof animation.id !== "string" || animation.id === "") {
+            animation.id = "aid" + i
+            console.warn(sourceName + ": No animation ID set. New ID: \"" + animation.id + "\"")
         }
 
         if (animation.steps.length === 1 && animation.type === "loop") {
@@ -332,9 +332,9 @@ function resolveAnimations(rawData, assets, sourceName) {
                 console.warn(sourceName + ": animation " + i + " step " + j + ": is not an object")
                 return null
             }
-            if (typeof step.id !== "string" || findAssetIndex(assets, step.id) === -1) {
+            if (typeof step.asset !== "string" || findAssetIndex(assets, step.asset) === -1) {
                 console.warn(sourceName + ": animation " + i + " step " + j + ":")
-                console.warn("\"" + step.id + "\" is not in use for an asset.")
+                console.warn("\"" + step.asset + "\" is not in use for an asset.")
                 return null
             }
             if (typeof step.duration !== "number" || step.duration <= 0)  {
@@ -346,16 +346,16 @@ function resolveAnimations(rawData, assets, sourceName) {
                     return null
                 }
             }
-            if (step.randomize === undefined) {
-                step.randomize = 0
-            } else if (typeof step.randomize !== "number" || step.randomize < 0) {
-                console.warn(sourceName + ": animation " + i + " step " + j + ": randomize should be a number of 0 or more")
+            if (step.variation === undefined) {
+                step.variation = 0
+            } else if (typeof step.variation !== "number" || step.variation < 0) {
+                console.warn(sourceName + ": animation " + i + " step " + j + ": variation should be a number of 0 or more")
                 return null
             }
 
-            steps.push({ id: step.id, duration: step.duration, randomize: step.randomize })
+            steps.push({ asset: step.asset, duration: step.duration, variation: step.variation })
         }
-        animations.push({ animationId: animation.animationId, type: animation.type, steps: steps})
+        animations.push({ id: animation.id, type: animation.type, steps: steps})
     }
     return animations
 }

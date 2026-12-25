@@ -45,7 +45,7 @@
         }
     },
 
-    "textfields": {
+    "text_fields": {
         "player_title": {
             "label": "What do others call you by?",
             "default": "Mister"
@@ -61,7 +61,7 @@
             "label": "Starting wealth",
             "min": 10,
             "max": 100,
-            "stepsize": 1,
+            "step_size": 1,
             "default": 20
         }
     },

@@ -118,14 +118,14 @@ QtObject {
 
         // load optional and variable text fields
         _settings["numTextFields"] = 0
-        if (manifest.textfields) {
-            var textFields = Object.keys(manifest.textFields)
+        if (manifest.text_fields) {
+            var textFields = Object.keys(manifest.text_fields)
             _settings["numTextFields"] = textFields.length
             textFields.forEach(function(textField, index) {
                 _settings["text_field_key_" + index + "_key"]    = textField
-                _settings["text_field_" + textField + "_label"]  = manifest.textFields[textField].label
-                _settings["text_field_" + textField + "_value"]  = manifest.textFields[textField].default
-                _keyIndex[textfield] = "text_field_" + textField + "_value"
+                _settings["text_field_" + textField + "_label"]  = manifest.text_fields[textField].label
+                _settings["text_field_" + textField + "_value"]  = manifest.text_fields[textField].default
+                _keyIndex[textField] = "text_field_" + textField + "_value"
             })
         }
     }

@@ -8,15 +8,15 @@
     ],
     "animations": [
         {
-            "animationId": "blink",
+            "id": "blink",
             "type": "loop",
             "steps": [
-                { "id": "eyesOpen",   "duration": 4000, "randomize": 500 },
-                { "id": "eyesClosed", "duration": 150 },
-                { "id": "eyesOpen",   "duration": 4000, "randomize": 500 },
-                { "id": "eyesClosed", "duration": 150 },
-                { "id": "eyesOpen",   "duration": 4000, "randomize": 500 },
-                { "id": "eyesClosed", "duration": 1000, "randomize": 500 }
+                { "asset": "eyesOpen",   "duration": 4000, "variation": 500 },
+                { "asset": "eyesClosed", "duration": 150 },
+                { "asset": "eyesOpen",   "duration": 4000, "variation": 500 },
+                { "asset": "eyesClosed", "duration": 150 },
+                { "asset": "eyesOpen",   "duration": 4000, "variation": 500 },
+                { "asset": "eyesClosed", "duration": 1000, "variation": 500 }
             ]
         }
     ]

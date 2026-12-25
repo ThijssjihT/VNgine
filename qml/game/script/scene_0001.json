@@ -6,7 +6,7 @@
     "commands": [
 
         { "cmd": "set", "var": "chapter_title", "op": "set", "value": "Prologue" },
-        { "cmd": "show_hud", "var": "chapter_title", "visible": true },
+        { "cmd": "hud", "var": "chapter_title", "visible": true },
 
         { "cmd": "bg",    "file": "centre_exterior_evening.png", "transition": "fade" },
         { "cmd": "audio_music", "action": "play", "tracks": ["music/Origami.mp3"], "transition": "crossfade", "fade_duration": 800 },

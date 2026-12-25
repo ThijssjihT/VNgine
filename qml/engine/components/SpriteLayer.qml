@@ -49,7 +49,7 @@ Item {
                         var step = animation.steps[stepIndex]
 
                         if (shownImage !== null) shownImage.visible = false
-                        shownImage = sprite.findImage(step.id)
+                        shownImage = sprite.findImage(step.asset)
                         shownImage.visible = true
 
                         if (animation.type === "once" && stepIndex === animation.steps.length - 1) {
@@ -57,7 +57,7 @@ Item {
                             return
                         }
 
-                        var offset = Math.round((Math.random() * 2 - 1) * step.randomize)
+                        var offset = Math.round((Math.random() * 2 - 1) * step.variation)
                         interval = Math.max(1, step.duration + offset)
                         stepIndex = (stepIndex + 1) % animation.steps.length
                     }

@@ -14,8 +14,8 @@ Rectangle {
     readonly property color baseColor:      gridStyle.background.color
     readonly property color borderColor:    gridStyle.border.color
 
-    readonly property real  maxWidth:       parent.width - Theme.pixelRatio * (gridStyle.margins.left + gridStyle.margins.right)
-    readonly property real  maxHeight:      parent.height - Theme.pixelRatio * (gridStyle.margins.top + gridStyle.margins.bottom)
+    readonly property real  maxWidth:       parent.width - Theme.pixelRatio * (gridStyle.margin.left + gridStyle.margin.right)
+    readonly property real  maxHeight:      parent.height - Theme.pixelRatio * (gridStyle.margin.top + gridStyle.margin.bottom)
 
     visible:        active
     width:          maxWidth * gridStyle.width
@@ -26,8 +26,8 @@ Rectangle {
     border.width:   gridStyle.border.width * Theme.pixelRatio
     border.color:   Qt.rgba(borderColor.r, borderColor.g, borderColor.b, gridStyle.border.opacity)
 
-    x:  gridStyle.margins.left * Theme.pixelRatio + (maxWidth - width) / 2
-    y:  gridStyle.margins.top * Theme.pixelRatio + (maxHeight - height) / 2
+    x:  gridStyle.margin.left * Theme.pixelRatio + (maxWidth - width) / 2
+    y:  gridStyle.margin.top * Theme.pixelRatio + (maxHeight - height) / 2
 
     Grid {
         id:         choiceGrid
