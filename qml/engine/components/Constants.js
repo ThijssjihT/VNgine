@@ -22,7 +22,7 @@ var audioChannels = [
 ]
 
 var textSettings = {
-    textSpeed:        "fast",
+    textSpeed:          "fast",
     autoAdvance:        false,
     autoAdvanceDelay:   3.0
 }
