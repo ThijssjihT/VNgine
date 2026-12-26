@@ -3,6 +3,8 @@
     "commands": [
         { "cmd": "say", "speaker": null, "text": "This example is work in progress. It is groundhog day." },
         { "cmd": "say", "speaker": null, "text": "No way forward: Going back to the beginning." },
+        { "cmd": "style", "category": "textbox", "style": "boring_textbox" },
+        { "cmd": "style", "category": "choice", "style": "boring_choice" },
         { "cmd": "jump", "scene": "scene_0001" }
     ]
 }
