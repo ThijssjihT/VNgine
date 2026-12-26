@@ -31,7 +31,7 @@ var audioChannels = [
 
 var defaultAudioFadeDurations = {
     musicCrossfade:     800,
-    musicFade:          800,
+    defaultFade:        800,
     volumeSlider:       100,
     storyEnds:          500,
     sessionReset:       200

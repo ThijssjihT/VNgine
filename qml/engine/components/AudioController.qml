@@ -249,7 +249,7 @@ Item {
 
         //Set up the animation
         animation.stopOnFinish  = !!stopOnFinish
-        animation.duration      = (duration !== undefined) ? duration : Constants.defaultAudioFadeDurations.musicFade
+        animation.duration      = (duration !== undefined) ? duration : Constants.defaultAudioFadeDurations.defaultFade
         animation.to            = endVolume
         animation.start()
     }
