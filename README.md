@@ -34,7 +34,6 @@ These commands are accepted in scripts but currently do nothing. The engine logs
 
 ### Stopgaps
 - `end` fades out the audio and returns to the title page. There is no end card yet, and nothing records which ending was reached.
-- Running off the end of a scene (no `jump` or `end` as its last command) logs a warning and also returns to the title page.
 
 ### Settings
 - **Auto-advance:** the switch and the delay slider are shown in Settings, but nothing uses them yet.
