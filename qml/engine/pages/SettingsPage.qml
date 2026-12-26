@@ -81,7 +81,7 @@ Page {
                     width:          parent.width
                     label:          Components.Settings.get("audio_" + channelKey + "_label")
                     minimumValue:   0
-                    maximumValue:   100
+                    maximumValue:   Constants.audioVolumeRange
                     stepSize:       1
                     value:          Components.Settings.get("audio_" + channelKey + "_value")
                     valueText:      value

@@ -13,9 +13,9 @@ Item {
     property bool   musicLoop:      true
     property real   musicVolume:    1.0
     readonly property string    musicChannel:           "music"
-    readonly property string    sfxChannel:          "sfx"
-    readonly property string    ambienceChannel:       "ambience"
-    readonly property string    textSfxChannel:          "text_sfx"
+    readonly property string    sfxChannel:             "sfx"
+    readonly property string    ambienceChannel:        "ambience"
+    readonly property string    textSfxChannel:         "text_sfx"
     readonly property string    voiceChannel:           "voice"
 
     Connections {
@@ -237,7 +237,7 @@ Item {
     }
 
     function effectiveVolume(channelKey, multiplier) {
-        var settingsVolume = Settings.get("audio_" + channelKey + "_value") / 100
+        var settingsVolume = Settings.get("audio_" + channelKey + "_value") / Constants.audioVolumeRange
         return settingsVolume * (multiplier === undefined ? 1.0 : multiplier)
     }
 

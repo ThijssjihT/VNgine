@@ -13,14 +13,6 @@ var dbSize          = 1000000
 
 var thumbScreenFraction = 0.4   // as a fraction of screen width
 
-var audioChannels = [
-    { key: "music",      label: "Music",         defaultVolume: 80,  hidden: false },
-    { key: "voice",      label: "Voice",         defaultVolume: 100, hidden: true  },  // until voice is built
-    { key: "sfx",        label: "Sound effects", defaultVolume: 80,  hidden: false },
-    { key: "ambience",   label: "Ambience",      defaultVolume: 80,  hidden: false },
-    { key: "text_sfx",   label: "Text sounds",   defaultVolume: 40,  hidden: true  }
-]
-
 var textSettings = {
     textSpeed:          "fast",
     autoAdvance:        false,
@@ -29,6 +21,14 @@ var textSettings = {
 
 var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, indexed by textSpeed: 0 slow, 1 fast, 2 instant
 
+var audioChannels = [
+    { key: "music",      label: "Music",         defaultVolume: 80,  hidden: false },
+    { key: "voice",      label: "Voice",         defaultVolume: 100, hidden: true  },  // until voice is built
+    { key: "sfx",        label: "Sound effects", defaultVolume: 80,  hidden: false },
+    { key: "ambience",   label: "Ambience",      defaultVolume: 80,  hidden: false },
+    { key: "text_sfx",   label: "Text sounds",   defaultVolume: 40,  hidden: true  }
+]
+
 var defaultAudioFadeDurations = {
     musicCrossfade:     800,
     musicFade:          800,
@@ -36,6 +36,8 @@ var defaultAudioFadeDurations = {
     storyEnds:          500,
     sessionReset:       200
 }
+
+var audioVolumeRange = 100
 
 //AI generated list:
 // How languages are shown in Settings. Codes that are not listed are shown as the code itself.
