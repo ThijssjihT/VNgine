@@ -50,7 +50,18 @@ QtObject {
         Constants.audioChannels.forEach(function(ch) {      //for every default channel
             var override = overrideChannels[ch.key] || {}   //check if there are overrides
             _settings["audio_" + ch.key + "_label"] = (override.label !== undefined) ? override.label : ch.label
-            _settings["audio_" + ch.key + "_value"] = (override["default"] !== undefined) ? override["default"] : ch.defaultVolume
+            var volume = (override["default"] !== undefined) ? override["default"] : ch.defaultVolume
+            if (typeof volume !== "number" || isNaN(volume)) {
+                console.warn("game.json: audio channel \"" + ch.key + "\" default is not a number, using " + ch.defaultVolume)
+                volume = ch.defaultVolume
+            }
+            if (volume > Constants.audioVolumeRange || volume < 0) {
+                console.warn("game.json: audio channel \"" + ch.key + "\" default " + volume + " is outside 0.." + Constants.audioVolumeRange + ", capped")
+                volume = Math.max(0, Math.min(Constants.audioVolumeRange, volume))
+            }
+            if (volume !== Math.floor(volume))
+                console.warn("game.json: audio channel \"" + ch.key + "\" default " + volume + " is not a whole number. This will run, but might be very quiet. Use an integer between 0 and " + Constants.audioVolumeRange + " instead.")
+            _settings["audio_" + ch.key + "_value"] = volume
             var hidden = (override.hidden !== undefined) ? override.hidden : ch.hidden
             if (!hidden) _settings["audio_channel_" + (visible++) + "_key"] = ch.key
         } )
