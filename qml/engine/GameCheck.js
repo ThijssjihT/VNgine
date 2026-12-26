@@ -72,6 +72,7 @@ function checkGame() {
 
     collectNames()
     checkGameKeys()
+    checkTitlePage()
     loadScenes()
     for (var id in scenes) {
         checkCommands(id)
@@ -175,6 +176,22 @@ function checkGameKeys() {
     }
 }
 
+// The title page can't show the credits if one of these is wrong. Credits are often required
+// by the license of the music and the images, so a game may never start without showing them.
+function checkTitlePage() {
+    var manifest = Engine.manifest
+    var texts    = ["title", "tagline"]
+    texts.forEach(function(key) {
+        if (typeof manifest[key] !== "string") errors.push("game.json: \"" + key + "\" is missing, or is not a text")
+    })
+
+    if (manifest.credits === undefined) return      // a game without credits is allowed
+    var correct = Array.isArray(manifest.credits) && manifest.credits.every(function(block) {
+        return Array.isArray(block) && block.every(function(line) { return typeof line === "string" })
+    })
+    if (!correct) errors.push("game.json: \"credits\" should be a list of blocks, and every block a list of texts")
+}
+
 function checkCommands(id) {
     scenes[id].commands.forEach(function(command, index) {
         var where = place(id, index)
@@ -188,6 +205,9 @@ function checkCommands(id) {
         jumpTargets(command).forEach(function(target) { checkLabel(id, target, where) })
 
         switch (command.cmd) {
+        case "bg":
+            if (typeof command.file !== "string") errors.push(where + "\"file\" is missing, or is not a text")
+            break
         case "set":
             checkSet(command, where)
             break
@@ -267,7 +287,11 @@ function checkSource(source, where) {
 }
 
 function checkText(text, where) {
-    if (typeof text !== "string") return
+    if (text === undefined || text === null) return     // no speaker, or a text_key instead of a text
+    if (typeof text !== "string") {
+        errors.push(where + "should be a text between quotes: " + JSON.stringify(text))
+        return
+    }
     var found = text.match(/%([A-Za-z_][A-Za-z0-9_]*)%/g) || []     // same pattern as interpolate() in GameEngine.js
     found.forEach(function(match) {
         if (!names.hasOwnProperty(match.slice(1, -1))) warnings.push(where + "unknown name in text: " + match)
