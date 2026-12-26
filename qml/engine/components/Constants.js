@@ -19,6 +19,8 @@ var textSettings = {
     autoAdvanceDelay:   3.0
 }
 
+var autoAdvanceDelayRange = { min: 1.0, max: 10.0, step: 0.5 }
+
 var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, keyed by the textSpeed setting
 
 var audioChannels = [

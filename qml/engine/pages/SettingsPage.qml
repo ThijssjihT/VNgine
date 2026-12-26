@@ -56,9 +56,9 @@ Page {
             Slider {
                 width:              parent.width
                 label:              qsTr("Auto-advance delay")
-                minimumValue:       1.0
-                maximumValue:       10.0
-                stepSize:           0.5
+                minimumValue:       Constants.autoAdvanceDelayRange["min"]
+                maximumValue:       Constants.autoAdvanceDelayRange["max"]
+                stepSize:           Constants.autoAdvanceDelayRange["step"]
                 value:              Components.Settings.get("autoAdvanceDelay")
                 valueText:          value.toFixed(1) + " s"
                 enabled:            autoAdvanceSwitch.checked
