@@ -19,7 +19,7 @@ var textSettings = {
     autoAdvanceDelay:   3.0
 }
 
-var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, indexed by textSpeed: 0 slow, 1 fast, 2 instant
+var typewriterIntervals = { slow: 40, fast: 15, instant: 0} // ms per character, keyed by the textSpeed setting
 
 var audioChannels = [
     { key: "music",      label: "Music",         defaultVolume: 80,  hidden: false },
@@ -37,7 +37,7 @@ var defaultAudioFadeDurations = {
     sessionReset:       200
 }
 
-var audioVolumeRange = 100
+var audioVolumeRange = 100  //DO NOT CHANGE. Range 0-audioVolumeRange. Changing this will not change existing settings. New volumes will take the old absolute values and references them to the new range.
 
 //AI generated list:
 // How languages are shown in Settings. Codes that are not listed are shown as the code itself.
