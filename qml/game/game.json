@@ -85,15 +85,16 @@
             "https://creativecommons.org/licenses/by/4.0/"
         ],
         [
-            "liisa",
-            "originally: miki",
-            "miki asset pack",
-            "By Noraneko Games"
-        ],
-        [
             "sound effects:",
             "boink.mp3 by gargamel10",
             "tram_distant.mp3 by freesound_community"
+        ],
+        [
+            "Some asset conditions were changed during development.",
+            "Unfortunately, I can only try to comply to license changes.",
+            "Where I am aware of breaking conditions of licenses used,",
+            "I will of course replace the assets ASAP.",
+            "Please contact me on Github or the SailfishOS forum."
         ]
     ]
 }

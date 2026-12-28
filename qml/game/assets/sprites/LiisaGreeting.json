@@ -1,0 +1,101 @@
+{
+    "layers": [
+        { "id": "body",      "z": 10 },
+        { "id": "face",      "z": 20 },
+        { "id": "fronthair", "z": 30 }
+    ],
+    "assets": [
+        { "id": "Fringe", "layer": "fronthair", "file": "Liisa/Fringe.png" },
+        { "id": "GreetingLooseHair", "layer": "body", "file": "Liisa/GreetingLooseHair.png" },
+        { "id": "LooseHair", "layer": "body", "file": "Liisa/LooseHair.png" },
+        { "id": "Brows", "layer": "face", "file": "Liisa/Brows.png" },
+        { "id": "EyesClosed", "layer": "face", "file": "Liisa/EyesClosed.png" },
+        { "id": "EyesOpen", "layer": "face", "file": "Liisa/EyesOpen.png" },
+        { "id": "MouthSmile", "layer": "face", "file": "Liisa/MouthSmile.png" }
+    ],
+    "animations": [
+        {
+            "id": "Fringe",
+            "type": "once",
+            "steps": [
+                { "asset": "Fringe" }
+            ]
+        },
+        {
+            "id": "Greeting",
+            "type": "once",
+            "steps": [
+                { "asset": "GreetingLooseHair", "duration": 10000 },
+                { "asset": "LooseHair" }
+            ]
+        },
+        {
+            "id": "Brows",
+            "type": "once",
+            "steps": [
+                { "asset": "Brows" }
+            ]
+        },
+        {
+            "id": "Blinking",
+            "type": "loop",
+            "steps": [
+                { "asset": "EyesOpen",   "duration": 3240, "variation": 900 },
+                { "asset": "EyesClosed", "duration": 105, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 5010, "variation": 1400 },
+                { "asset": "EyesClosed", "duration": 115, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 2180, "variation": 650 },
+                { "asset": "EyesClosed", "duration": 90, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 3940, "variation": 1200 },
+                { "asset": "EyesClosed", "duration": 105, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 6720, "variation": 1900 },
+                { "asset": "EyesClosed", "duration": 120, "variation": 25 },
+                { "asset": "EyesOpen",   "duration": 190, "variation": 65 },
+                { "asset": "EyesClosed", "duration": 85, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 2910, "variation": 900 },
+                { "asset": "EyesClosed", "duration": 95, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 4120, "variation": 1200 },
+                { "asset": "EyesClosed", "duration": 110, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 1730, "variation": 480 },
+                { "asset": "EyesClosed", "duration": 85, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 5360, "variation": 1550 },
+                { "asset": "EyesClosed", "duration": 115, "variation": 25 },
+                { "asset": "EyesOpen",   "duration": 3420, "variation": 1000 },
+                { "asset": "EyesClosed", "duration": 100, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 2650, "variation": 800 },
+                { "asset": "EyesClosed", "duration": 95, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 8240, "variation": 2400 },
+                { "asset": "EyesClosed", "duration": 130, "variation": 25 },
+                { "asset": "EyesOpen",   "duration": 3760, "variation": 1100 },
+                { "asset": "EyesClosed", "duration": 105, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 2310, "variation": 700 },
+                { "asset": "EyesClosed", "duration": 90, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 4580, "variation": 1300 },
+                { "asset": "EyesClosed", "duration": 110, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 3180, "variation": 950 },
+                { "asset": "EyesClosed", "duration": 100, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 150, "variation": 45 },
+                { "asset": "EyesClosed", "duration": 80, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 5620, "variation": 1650 },
+                { "asset": "EyesClosed", "duration": 120, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 1890, "variation": 500 },
+                { "asset": "EyesClosed", "duration": 90, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 3740, "variation": 1100 },
+                { "asset": "EyesClosed", "duration": 105, "variation": 20 },
+                { "asset": "EyesOpen",   "duration": 6380, "variation": 1900 },
+                { "asset": "EyesClosed", "duration": 125, "variation": 25 },
+                { "asset": "EyesOpen",   "duration": 2860, "variation": 850 },
+                { "asset": "EyesClosed", "duration": 95, "variation": 15 },
+                { "asset": "EyesOpen",   "duration": 4140, "variation": 1250 },
+                { "asset": "EyesClosed", "duration": 110, "variation": 20 }
+            ]
+        },
+        {
+            "id": "Mouth",
+            "type": "once",
+            "steps": [
+                { "asset": "MouthSmile" }
+            ]
+        }
+    ]
+}
