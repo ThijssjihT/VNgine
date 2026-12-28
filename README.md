@@ -136,6 +136,7 @@ qml/game/
 {
     "format": 1,
     "title": "My Story",
+    "tagline": "",
     "entry_scene": "scene_0000",
     "audio_channels": {
         "music":      { "label": "Music", "default": 60 },
